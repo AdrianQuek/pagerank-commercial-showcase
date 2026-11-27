@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageRank Commercial Case Showcase — Antigravity Graph ML Monograph (ASD-STE100)</title>
+  <meta
+    name="description"
+    content="Interactive instructional showcase built with Antigravity: Markov-chain PageRank, spectral graph analysis, 3D random-surfer simulations, influencer authority, and e-commerce clickstream funnels in ASD-STE100 Simplified Technical English."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121b21'/%3E%3Ccircle cx='10' cy='21' r='4' fill='%2324b3b1'/%3E%3Ccircle cx='22' cy='10' r='5' fill='%23e8a33d'/%3E%3Cpath d='M13 18 L18 13' stroke='%23f6f3ec' stroke-width='2.2'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main instructional content</a>
+
+  <!-- Sticky Monograph Masthead -->
+  <header class="masthead" id="top-nav">
+    <div class="masthead-inner">
+      <a href="#hero" class="brand-mark" id="nav-brand-link">
+        <span class="brand-monogram">Antigravity</span>
+        <span class="brand-title">Spectral Graph &amp; PageRank Lab</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#overview" class="nav-link" id="nav-overview"><span class="nav-num">01</span>Overview</a>
+        <a href="#pipeline" class="nav-link" id="nav-pipeline"><span class="nav-num">02</span>Pipeline</a>
+        <a href="#influencers" class="nav-link" id="nav-influencers"><span class="nav-num">03</span>Influencers</a>
+        <a href="#ecommerce" class="nav-link" id="nav-ecommerce"><span class="nav-num">04</span>Online Shop</a>
+        <a href="#lab-3d" class="nav-link" id="nav-lab3d"><span class="nav-num">05</span>3D Flow Lab</a>
+        <a href="#experiments" class="nav-link" id="nav-experiments"><span class="nav-num">06</span>Experiments</a>
+      </nav>
+      <button type="button" class="ste-Jump-btn" id="btn-jump-ste100">
+        ASD-STE100 Spec
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO LANDING PAGE
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div>
+              <div class="hero-meta-line">
+                Antigravity ML Showcase &middot; MSc DAI-E Option 2 &middot; ASD-STE100 Edition
+              </div>
+              <h1>
+                Measure Network <em>Authority</em>, Not Raw Link Count.
+              </h1>
+              <p class="hero-summary">
+                Raw follower counts and incoming click counts treat every link as equal.
+                PageRank models a directed network as a Markov chain to find where human attention settles.
+                Antigravity converts the 29-cell commercial case notebook into a live, bit-exact 3D laboratory.
+              </p>
+
+              <div class="ste-callout">
+                <span class="ste-callout-tag">Core Commercial Finding (ASD-STE100)</span>
+                <p>
+                  Twelve links from top hubs beat 228 links from minor accounts.
+                  In the social network, the <strong>Coffee specialist (a608)</strong> holds only 12 followers (rank #84 by volume)
+                  but captures <strong>6.11%</strong> of total attention to rank <strong>#2 overall</strong>.
+                </p>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#pipeline" class="btn btn-primary" id="cta-start-pipeline">
+                  Explore the 4-Step Pipeline
+                </a>
+                <a href="#lab-3d" class="btn btn-secondary" id="cta-open-3d-lab">
+                  Open Interactive 3D Funnel &amp; Trap Lab
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-metrics" aria-label="Verified study metrics">
+              <div class="metric-tile">
+                <div class="metric-value">#84 &rarr; <span>#2</span></div>
+                <div class="metric-label">
+                  Coffee specialist (<strong>a608</strong>) rank jump: 12 high-rank followers yield 6.11% share.
+                </div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-value"><span>52.1%</span> Sink</div>
+                <div class="metric-label">
+                  Chargers (26.48%) and Cables (25.59%) absorb over half of all online-shop click traffic.
+                </div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-value"><span>2.4e-10</span> &Delta;</div>
+                <div class="metric-label">
+                  Maximum score difference against <code>networkx.pagerank</code> across 2,000 nodes.
+                </div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-value"><span>858&times;</span> Faster</div>
+                <div class="metric-label">
+                  Sparse power iteration (0.93 ms) vs. dense linear solve (797.8 ms) at 4,000 accounts.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Hero Optical Chamber -->
+          <div class="chamber-stage" aria-label="3D Influencer Authority Topology">
+            <div class="chamber-topbar">
+              <span class="chamber-tag">3D Authority Terrain &middot; Height = PageRank &middot; Base = Followers</span>
+              <div class="chamber-controls">
+                <button type="button" class="chamber-btn active" id="hero-cam-overview" data-cam="overview">Overview</button>
+                <button type="button" class="chamber-btn" id="hero-cam-gem" data-cam="gem">Focus #2 Gem (a608)</button>
+                <button type="button" class="chamber-btn" id="hero-cam-compare" data-cam="compare">a608 vs a1</button>
+                <button type="button" class="chamber-btn" id="hero-toggle-flow">Pause Surfers</button>
+              </div>
+            </div>
+
+            <div class="chamber-canvas-wrap" id="hero-3d-wrap" role="img" aria-label="Interactive 3D WebGL graph where column height represents PageRank score and base ring radius represents follower count"></div>
+
+            <div class="chamber-bottombar">
+              <div class="chamber-inspector" id="hero-node-inspector" aria-live="polite">
+                <div class="inspector-title">
+                  <span id="hero-ins-name">Coffee specialist (a608)</span>
+                  <span class="inspector-badge" id="hero-ins-role">Niche Specialist &middot; PR #2</span>
+                </div>
+                <div class="inspector-stats" id="hero-ins-stats">
+                  <span>PageRank: <strong>6.109%</strong></span>
+                  <span>Followers: <strong>12 (#84)</strong></span>
+                  <span>Out-links: <strong>2</strong></span>
+                </div>
+              </div>
+
+              <div class="chamber-legend">
+                <span><i class="legend-dot" style="background:#e8a33d"></i>Niche Gem (4)</span>
+                <span><i class="legend-dot" style="background:#24b3b1"></i>Major Hub</span>
+                <span><i class="legend-dot" style="background:#6d8391"></i>Regular Account</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 01: ANTIGRAVITY SHOWCASE ARCHITECTURE & NETWORK PROFILES
+         ==================================================================== -->
+    <section class="section section-alt" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 01 &middot; Antigravity Analytical Capabilities</div>
+          <h2>From Static Jupyter Cells to Live <em>Verified</em> Graph Intelligence</h2>
+          <p class="lead-ste">
+            Source file: <code>PageRank_Application_on_Commercial_Case_Report_ver1.ipynb</code>.
+            Antigravity extracts every equation, verifies all numerical outputs against independent solvers,
+            and builds interactive browser instruments with ASD-STE100 Simplified Technical English explanations.
+          </p>
+        </div>
+
+        <div class="workflow-strip">
+          <article class="workflow-step">
+            <div class="workflow-index">Stage 01 &middot; Audit</div>
+            <h3>Reproduce Exact Graphs</h3>
+            <p>
+              Execute the preferential-attachment generator (seed 2026) and the category click-through generator (seed 7).
+              Verify all 6,587 social links and 187 product links.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <div class="workflow-index">Stage 02 &middot; Solver</div>
+            <h3>Run Sparse Linear Algebra</h3>
+            <p>
+              Build Compressed Sparse Column (CSC) vote matrices in Python and JavaScript.
+              Iterate power updates until the L1 change drops below <code>1e-8</code>.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <div class="workflow-index">Stage 03 &middot; Spatial 3D</div>
+            <h3>Separate Volume from Rank</h3>
+            <p>
+              Plot network links on the horizontal plane and map PageRank authority to 3D elevation.
+              Animate random-walk flow particles and random-jump escapes.
+            </p>
+          </article>
+          <article class="workflow-step">
+            <div class="workflow-index">Stage 04 &middot; ASD-STE100</div>
+            <h3>Eliminate Ambiguity</h3>
+            <p>
+              Write procedures and conclusions in Simplified Technical English: active voice, one idea per sentence,
+              and strict mathematical terminology.
+            </p>
+          </article>
+        </div>
+
+        <!-- Structural Profile Comparison -->
+        <div class="profile-grid">
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Network Profile A &middot; Seed 2026</span>
+                <h3>Social Media Follower Graph</h3>
+              </div>
+              <span class="mono-pill">Converges in 28 rounds</span>
+            </div>
+            <p class="lead-ste" style="font-size:0.9rem; margin-bottom:1rem;">
+              Rule: "Account A follows Account B" sends one directed vote from A to B.
+              New accounts prefer popular accounts ("rich get richer"), while the top 15 accounts endorse 4 niche specialists.
+            </p>
+            <table class="kv-table" id="table-profile-social">
+              <tbody>
+                <tr><th>Total accounts (nodes <em>N</em>)</th><td class="num">2,000</td></tr>
+                <tr><th>Directed follow links (|<em>E</em>|)</th><td class="num">6,587</td></tr>
+                <tr><th>Dead ends (zero out-links)</th><td class="num">0</td></tr>
+                <tr><th>Accounts with zero followers</th><td class="num">774 (38.7%)</td></tr>
+                <tr><th>Highest follower count (<code>a0</code>)</th><td class="num">326</td></tr>
+                <tr><th>Largest strongly connected loop</th><td class="num">610 accounts</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Network Profile B &middot; Seed 7</span>
+                <h3>Online Shop Click-Through Graph</h3>
+              </div>
+              <span class="mono-pill">Converges in 27 rounds</span>
+            </div>
+            <p class="lead-ste" style="font-size:0.9rem; margin-bottom:1rem;">
+              Rule: "Shoppers on Product A click through to Product B" sends a directed vote from A to B.
+              Every smartphone and tablet page also links to the 20W USB-C charger and wireless earbuds.
+            </p>
+            <table class="kv-table" id="table-profile-shop">
+              <tbody>
+                <tr><th>Total products (nodes <em>N</em> across 11 categories)</th><td class="num">40</td></tr>
+                <tr><th>Directed click-through links (|<em>E</em>|)</th><td class="num">187</td></tr>
+                <tr><th>Dead ends (zero out-links)</th><td class="num">0</td></tr>
+                <tr><th>Products with zero incoming links</th><td class="num">3 (7.5%)</td></tr>
+                <tr><th>Highest incoming link count (20W Charger)</th><td class="num">17</td></tr>
+                <tr><th>Largest strongly connected loop</th><td class="num">12 products</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 02: THE 4-STEP PAGERANK PIPELINE & LIVE TOY MATRIX
+         ==================================================================== -->
+    <section class="section" id="pipeline">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 02 &middot; Mathematical Pipeline &amp; Spectral Theory</div>
+          <h2>How PageRank Computes Stationary <em>Attention Share</em></h2>
+          <p class="lead-ste">
+            PageRank models an unsupervised random surfer on a directed graph.
+            In each round, the surfer follows an outgoing link with probability <em>c</em> (default <code>0.85</code>)
+            or jumps to a random node with probability <code>1 &minus; c</code> (<code>0.15</code>).
+          </p>
+        </div>
+
+        <!-- 4 ASD-STE100 Procedural Cards -->
+        <div class="pipeline-steps">
+          <div class="step-card">
+            <div class="step-num">STEP 01 &middot; CLEAN &amp; INDEX</div>
+            <h3>Remove Invalid Links</h3>
+            <p>
+              Delete self-links (<em>u &rarr; u</em>) and duplicate directed pairs.
+              Assign each unique node an integer index from <code>0</code> to <code>N &minus; 1</code>.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02 &middot; VOTE MATRIX A</div>
+            <h3>Split Votes Equally</h3>
+            <p>
+              Count outgoing links <code>|F_v|</code> from node <em>v</em>.
+              Set <code>A[u, v] = 1 / |F_v|</code> when <em>v</em> links to <em>u</em>.
+              Each non-empty column sums to <code>1.0</code>.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03 &middot; STOCHASTIC FIX</div>
+            <h3>Handle Dead Ends &amp; Jumps</h3>
+            <p>
+              Redistribute rank on dead-end nodes equally across all <em>N</em> nodes (<code>1/N</code> each).
+              Add the uniform random-jump floor <code>(1 &minus; c) / N</code>.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 04 &middot; POWER ITERATION</div>
+            <h3>Iterate Until Convergence</h3>
+            <p>
+              Initialize all scores to <code>1/N</code>.
+              Multiply sparse matrix <em>A</em> by vector <em>x</em> each round.
+              Stop when total L1 change is below <code>10⁻⁸</code>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Two Key Equations -->
+        <div class="two-col-equal" style="margin-bottom: 1.75rem;">
+          <div class="formula-card">
+            <div class="formula-label">Equation 1 &middot; Column-Stochastic Vote Matrix Entry</div>
+            <div class="math-expr">
+              <span><em>A</em><sub><em>u,v</em></sub> &nbsp;=&nbsp;</span>
+              <span class="math-frac"><span>1</span><span>|<em>F<sub>v</sub></em>|</span></span>
+              <span>&nbsp;if <em>v</em> &rarr; <em>u</em>,&emsp; else <code>0</code></span>
+            </div>
+          </div>
+          <div class="formula-card">
+            <div class="formula-label">Equation 2 &middot; Sparse Power-Iteration Update Rule</div>
+            <div class="math-expr">
+              <span><em>x</em><sub><em>k</em>+1</sub> &nbsp;=&nbsp; <em>c</em> <em>A</em> <em>x<sub>k</sub></em> &nbsp;+&nbsp;</span>
+              <span class="math-frac"><span><em>c</em></span><span><em>N</em></span></span>
+              <span>(&Sigma;<sub><em>v</em> &isin; dead</sub> <em>x<sub>k</sub></em>(<em>v</em>)) &nbsp;+&nbsp;</span>
+              <span class="math-frac"><span>1 &minus; <em>c</em></span><span><em>N</em></span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Node Toy Matrix Lab + Eigenvalue Disk -->
+        <div class="two-col-asymmetric">
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Interactive Visual Aid 01 &middot; Live Matrix Sandbox</span>
+                <h3>Click Any Link to Inspect Vote Matrix <em>A</em></h3>
+              </div>
+              <button type="button" class="ste-Jump-btn" id="toy-make-deadend">
+                Test Dead-End Node
+              </button>
+            </div>
+
+            <p class="lead-ste" style="font-size:0.88rem; margin-bottom:0.9rem;">
+              <strong>Procedure:</strong> Click any directed edge in the 5-node diagram below to turn that link ON or OFF.
+              Adjust damping factor <em>c</em> or step through round <em>k</em> to watch column-stochastic conservation (<code>&Sigma;R = 100%</code>).
+            </p>
+
+            <div class="control-toolbar">
+              <div class="slider-group">
+                <label for="toy-c-slider"><strong>Damping <em>c</em>:</strong></label>
+                <input type="range" id="toy-c-slider" min="0.50" max="0.99" step="0.01" value="0.85" />
+                <span class="mono-pill" id="toy-c-val">0.85</span>
+              </div>
+              <div class="slider-group">
+                <label for="toy-k-slider"><strong>Round <em>k</em>:</strong></label>
+                <input type="range" id="toy-k-slider" min="0" max="20" step="1" value="20" />
+                <span class="mono-pill" id="toy-k-val">k = 20 (Converged)</span>
+              </div>
+              <button type="button" class="ste-Jump-btn" id="toy-reset-btn">Reset</button>
+            </div>
+
+            <div class="svg-stage" id="toy-graph-svg-wrap"></div>
+
+            <div style="margin-top:1rem;">
+              <div class="formula-label" id="toy-matrix-caption">Effective Column-Stochastic Matrix S (Dead-End Repaired)</div>
+              <div class="matrix-grid-wrap" id="toy-matrix-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Perron-Frobenius Spectral Gap Infographic -->
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Visual Aid 02 &middot; Spectral Graph Theory</span>
+                <h3>Why Convergence Takes Only ~28 Rounds</h3>
+              </div>
+            </div>
+            <p class="lead-ste" style="font-size:0.88rem; margin-bottom:0.85rem;">
+              By the Perron&ndash;Frobenius theorem, the Google matrix <em>G</em> has leading eigenvalue
+              <code>&lambda;₁ = 1</code>. Damping caps the second eigenvalue at <code>|&lambda;₂| &le; c</code>.
+              Real commercial graphs have a wider spectral gap, so error shrinks much faster than <code>cᵏ</code>.
+            </p>
+            <div class="svg-stage" id="spectral-disk-wrap"></div>
+            <div class="ste-callout" style="margin-bottom:0;">
+              <span class="ste-callout-tag">Spectral Verification (40-Product Google Matrix)</span>
+              <p>
+                Leading magnitudes: <code>|&lambda;₁| = 1.0000</code>, <code>|&lambda;₂| = 0.8500</code>,
+                <code>|&lambda;₃| = 0.5075</code>, <code>|&lambda;₄| = 0.4478</code>.
+                Although the worst-case bound at <em>c</em> = 0.85 is 114 rounds, the shop network converges in <strong>27 rounds</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 03: APPLICATION 1 — INFLUENCER MARKETING
+         ==================================================================== -->
+    <section class="section section-alt" id="influencers">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 03 &middot; Commercial Application 1 &middot; Influencer Selection</div>
+          <h2>Why a Niche Specialist with <em>12 Followers</em> Ranks #2 Overall</h2>
+          <p class="lead-ste">
+            Marketing teams often pay influencers based on raw follower count.
+            PageRank measures <strong>who</strong> follows an account and how selectively those followers endorse others.
+          </p>
+        </div>
+
+        <!-- Editorial Plate 1 -->
+        <figure class="editorial-figure">
+          <img
+            src="assets/authority-vs-volume.jpg"
+            alt="Architectural comparison: on the left, a low flat disc fed by hundreds of thin weak follower threads; on the right, a tall viridian and brass spire fed by twelve thick conduits from major hub towers"
+            loading="lazy"
+          />
+          <figcaption class="editorial-caption">
+            <div class="folio-rubric">Plate I &middot; Volume vs. Recursive Authority</div>
+            <h3>Concentrated Endorsements Outweigh Crowd Volume</h3>
+            <p>
+              <strong>Left structure (Tech reviewer <code>a1</code>):</strong> Receives 228 incoming follows (#4 by volume).
+              However, 223 of those followers are minor accounts. The median follower passes only <code>0.0028%</code> of rank.
+              Final PageRank: <strong>3.54% (#8)</strong>.
+            </p>
+            <p>
+              <strong>Right structure (Coffee specialist <code>a608</code>):</strong> Receives only 12 incoming follows (#84 by volume).
+              Five of those followers are top-10 creators. <code>Food blogger (a0)</code> follows only 2 accounts and passes
+              <code>2.891%</code> in a single link. Final PageRank: <strong>6.11% (#2)</strong>.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Interactive Round-by-Round Convergence Scrubber + Rank Shift Slopegraph -->
+        <div class="two-col-equal" style="margin-bottom: 1.5rem;">
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Visual Aid 03 &middot; Rank-Shift Slopegraph</span>
+                <h3>Follower Rank vs. PageRank Order</h3>
+              </div>
+              <span class="mono-pill">Kendall &tau; = 0.849</span>
+            </div>
+            <p class="lead-ste" style="font-size:0.87rem; margin-bottom:0.75rem;">
+              Global agreement across all 2,000 accounts is strong (<code>&tau; = 0.849</code>),
+              but three niche specialists leap into the Top 10 because major hubs follow them selectively.
+            </p>
+            <div class="svg-stage" id="slopegraph-svg-wrap"></div>
+          </div>
+
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Visual Aid 04 &middot; Power Iteration Scrubber</span>
+                <h3>Watch Scores Evolve Round by Round</h3>
+              </div>
+            </div>
+            <div class="control-toolbar">
+              <div class="slider-group">
+                <label for="inf-round-slider"><strong>Iteration Round:</strong></label>
+                <input type="range" id="inf-round-slider" min="0" max="28" step="1" value="28" />
+                <span class="mono-pill" id="inf-round-label">Round 28 / 28</span>
+              </div>
+              <button type="button" class="ste-Jump-btn" id="inf-animate-btn">Replay 0 &rarr; 28</button>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-bottom:0.65rem;" id="inf-residual-readout">
+              L1 Change ||x₂₈ &minus; x₂₇||₁ = 6.91e-9 (&lt; 1e-8 stop threshold)
+            </div>
+            <div class="svg-stage" id="inf-bars-svg-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Worked Score Breakdown Sankey Waterfall (a608 vs a1) -->
+        <div class="plate">
+          <div class="plate-header">
+            <div>
+              <span class="plate-tag">Visual Aid 05 &middot; Exact Equilibrium Vote Accounting</span>
+              <h3>Worked Mathematical Derivation: <code>R(u) = (1&minus;c)/N + c &Sigma; R(v)/|F_v|</code></h3>
+            </div>
+            <div class="segmented-tabs" role="tablist" aria-label="Select account breakdown">
+              <button type="button" class="seg-btn active" id="btn-bd-a608" data-target="a608">
+                Coffee Specialist (a608 &middot; 12 Followers &rarr; #2)
+              </button>
+              <button type="button" class="seg-btn" id="btn-bd-a1" data-target="a1">
+                Tech Reviewer (a1 &middot; 228 Followers &rarr; #8)
+              </button>
+            </div>
+          </div>
+
+          <div class="two-col-asymmetric" id="influencer-breakdown-grid">
+            <div class="svg-stage" id="sankey-breakdown-wrap"></div>
+            <div class="data-table-wrap" id="table-breakdown-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04: APPLICATION 2 — ONLINE SHOP CLICKSTREAM & LIVE SIMULATOR
+         ==================================================================== -->
+    <section class="section" id="ecommerce">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 04 &middot; Commercial Application 2 &middot; E-Commerce Merchandising</div>
+          <h2>Where Shoppers End Up: <em>Entry Doors</em> vs. <em>Attention Sinks</em></h2>
+          <p class="lead-ste">
+            Shoppers start browsing on flagship devices such as smartphones and laptops.
+            They then click onward to compatible cases, chargers, and cables.
+            PageRank tracks multi-step browsing to identify high-gravity destination products.
+          </p>
+        </div>
+
+        <!-- Editorial Plate 2 -->
+        <figure class="editorial-figure">
+          <img
+            src="assets/shop-clickstream.jpg"
+            alt="Three-tier concentric funnel diagram: flagship smartphones, laptops, and tablets at the top rim send petrol-teal and warm-ochre flow ribbons through cases and headphones down into a dense central basin of chargers, cables, and power banks"
+            loading="lazy"
+          />
+          <figcaption class="editorial-caption">
+            <div class="folio-rubric">Plate II &middot; The 3-Tier Clickstream Funnel</div>
+            <h3>Why All 6 Smartphones Rank Between #17 and #30</h3>
+            <p>
+              Flagship devices act as <strong>traffic distributors</strong>, not terminal destinations.
+              Shoppers click from smartphones to chargers and cases, and from chargers to cables.
+            </p>
+            <p>
+              <strong>Commercial Action (ASD-STE100):</strong> Place high-margin bundles, warranty offers, and
+              cross-category promotions on top sink pages (<code>USB-C cable 1m</code> #1 at 9.44%,
+              <code>HDMI cable</code> #2 at 8.77%, <code>USB-C fast charger 20W</code> #3 at 7.83%).
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Category Share Infographic + Power Bank Worked Derivation -->
+        <div class="two-col-equal" style="margin-bottom: 1.5rem;">
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Visual Aid 06 &middot; Category Attention Distribution</span>
+                <h3>Share of Shopper Attention Across 11 Categories</h3>
+              </div>
+            </div>
+            <div class="svg-stage" id="shop-category-svg-wrap"></div>
+          </div>
+
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Worked Derivation E1 &middot; Secondary Cascade</span>
+                <h3>Why the 20,000mAh Power Bank (4 Links) Ranks #8</h3>
+              </div>
+              <span class="mono-pill">4.670% Total Share</span>
+            </div>
+            <p class="lead-ste" style="font-size:0.87rem; margin-bottom:0.85rem;">
+              Only 4 products link to <code>Power bank 20,000mAh</code> (#17 by link count).
+              However, three of those sources are high-traffic chargers that pass concentrated second-wave attention.
+            </p>
+            <div class="data-table-wrap" id="powerbank-table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Browser Sparse Solver: Merchandising What-If Simulator -->
+        <div class="plate">
+          <div class="plate-header">
+            <div>
+              <span class="plate-tag">Antigravity Live Solver &middot; All 40 Products &amp; 187 Click Links</span>
+              <h3>Interactive Merchandising &quot;What-If&quot; Simulator</h3>
+            </div>
+            <span class="mono-pill" id="shop-sim-status">Baseline: 187 links &middot; 27 rounds</span>
+          </div>
+
+          <p class="lead-ste" style="font-size:0.89rem; margin-bottom:1rem;">
+            <strong>Procedure:</strong> Select a merchandising scenario or add a custom cross-sell link below.
+            Antigravity runs sparse power iteration directly in your browser and updates all 40 product ranks immediately.
+          </p>
+
+          <div class="sim-controls-grid">
+            <div>
+              <label class="field-label" for="shop-scenario-select">Merchandising Scenario</label>
+              <select class="select-input" id="shop-scenario-select">
+                <option value="baseline">Baseline Report Network (187 links)</option>
+                <option value="foldable-promo">Promo A: Link all Chargers &amp; Cables back to &quot;Foldable phone&quot;</option>
+                <option value="smartwatch-bundle">Promo B: Add &quot;Smartwatch&quot; cross-sell on all Cases &amp; Headphones</option>
+                <option value="laptop-dock">Promo C: Link all Laptops &amp; Cables to &quot;USB-C hub&quot;</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="shop-custom-from">Optional Custom Link (From Product)</label>
+              <select class="select-input" id="shop-custom-from"></select>
+            </div>
+            <div>
+              <label class="field-label" for="shop-custom-to">Optional Custom Link (To Product)</label>
+              <select class="select-input" id="shop-custom-to"></select>
+            </div>
+            <div>
+              <label class="field-label" for="shop-sim-c">Shop Damping Factor <em>c</em>: <span id="shop-sim-c-val">0.85</span></label>
+              <input type="range" id="shop-sim-c" min="0.50" max="0.99" step="0.01" value="0.85" style="width:100%; margin-top:0.45rem;" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1rem;">
+            <button type="button" class="btn btn-primary" id="btn-add-custom-link" style="padding:0.5rem 0.95rem; font-size:0.82rem;">
+              + Add Custom Click-Through Link
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-shop-sim" style="padding:0.5rem 0.95rem; font-size:0.82rem;">
+              Reset to Report Baseline
+            </button>
+            <span class="mono-pill" id="custom-links-badge" style="align-self:center;">0 custom links added</span>
+          </div>
+
+          <div class="data-table-wrap" id="shop-sim-table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05: DEDICATED 3D CLICKSTREAM FUNNEL & SPIDER-TRAP LAB
+         ==================================================================== -->
+    <section class="section section-alt" id="lab-3d">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 05 &middot; Interactive 3D Spatial Laboratory</div>
+          <h2>3D Clickstream Gravity Funnel &amp; <em>Spider-Trap</em> Dynamics</h2>
+          <p class="lead-ste">
+            Switch between two interactive 3D models below.
+            <strong>Mode 1</strong> maps all 40 shop products into a 3-tier vertical funnel.
+            <strong>Mode 2</strong> demonstrates how a 5-account engagement pod traps rank when damping factor <em>c</em> approaches 1.0.
+          </p>
+        </div>
+
+        <div class="control-toolbar" style="background:var(--bg-paper-elevated); border:1px solid var(--rule-light);">
+          <div class="segmented-tabs" role="tablist" aria-label="3D laboratory simulation mode">
+            <button type="button" class="seg-btn active" id="lab-mode-funnel" data-mode="funnel">
+              Mode 1: 3D Online Shop Funnel (40 Products)
+            </button>
+            <button type="button" class="seg-btn" id="lab-mode-trap" data-mode="trap">
+              Mode 2: 3D Engagement Pod (Spider Trap vs. Damping c)
+            </button>
+          </div>
+
+          <div class="slider-group" id="lab-trap-controls">
+            <label for="lab-damping-slider"><strong>Damping Factor <em>c</em>:</strong></label>
+            <input type="range" id="lab-damping-slider" min="0.50" max="0.99" step="0.01" value="0.85" />
+            <span class="mono-pill" id="lab-damping-readout">c = 0.85 &rarr; Pod holds 11.7%</span>
+          </div>
+        </div>
+
+        <div class="chamber-stage" style="min-height: 560px;">
+          <div class="chamber-topbar">
+            <span class="chamber-tag" id="lab-3d-title-tag">
+              Mode 1 &middot; Upper Rim: Flagship Devices &rarr; Middle: Cases/Audio &rarr; Basin: Chargers &amp; Cables
+            </span>
+            <div class="chamber-controls">
+              <button type="button" class="chamber-btn" id="lab-reset-cam">Reset Camera</button>
+              <button type="button" class="chamber-btn" id="lab-toggle-particles">Pause Flow</button>
+            </div>
+          </div>
+
+          <div class="chamber-canvas-wrap" id="lab-3d-wrap" role="img" aria-label="Interactive 3D simulation of the 40-product clickstream funnel and 5-node spider trap"></div>
+
+          <div class="chamber-bottombar">
+            <div class="chamber-inspector" id="lab-node-inspector" aria-live="polite">
+              <div class="inspector-title">
+                <span id="lab-ins-name">USB-C cable 1m</span>
+                <span class="inspector-badge" id="lab-ins-badge">Tier 3 Sink &middot; PR #1</span>
+              </div>
+              <div class="inspector-stats" id="lab-ins-stats">
+                <span>PageRank: <strong>9.44%</strong></span>
+                <span>In-links: <strong>10 (#4)</strong></span>
+                <span>Out-links: <strong>4</strong></span>
+              </div>
+            </div>
+
+            <div class="chamber-legend" id="lab-3d-legend">
+              <span><i class="legend-dot" style="background:#7aa2b8"></i>Entry Devices</span>
+              <span><i class="legend-dot" style="background:#e8a33d"></i>Mid-Funnel Gear</span>
+              <span><i class="legend-dot" style="background:#24b3b1"></i>Power &amp; Cable Sinks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06: EXPERIMENTS 1 TO 4 — CORRECTNESS, DAMPING, GAMING, SPEED
+         ==================================================================== -->
+    <section class="section" id="experiments">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 06 &middot; Empirical Validation &amp; Stress Tests</div>
+          <h2>Four Rigorous Checks: Accuracy, Sensitivity, <em>Manipulation</em>, and Speed</h2>
+          <p class="lead-ste">
+            Before deploying a graph ranking model in production, engineers must verify numerical accuracy,
+            parameter stability, adversarial resistance, and computational scaling.
+          </p>
+        </div>
+
+        <!-- Editorial Plate 3 -->
+        <figure class="editorial-figure">
+          <img
+            src="assets/adversarial-gaming.jpg"
+            alt="Split architectural diagram: on the left, hundreds of hollow white cubes push thin threads into a modest brick tower; on the right, five terracotta cylinders form a closed recirculating loop with a central viridian escape valve releasing upward mist"
+            loading="lazy"
+          />
+          <figcaption class="editorial-caption">
+            <div class="folio-rubric">Plate III &middot; Two Ways Attackers Try to Game PageRank</div>
+            <h3>Link Farms Fail; Closed Pods Require Random-Jump Defense</h3>
+            <p>
+              <strong>3a. Link Farm (Left):</strong> Buying fake followers adds accounts with zero followers of their own.
+              Each fake account contributes only its tiny random-jump share (<code>~0.006%</code>). Even 500 fake accounts
+              cannot push mid-tier account <code>a1100</code> into the Top 8 (stalls at <strong>#9</strong>).
+            </p>
+            <p>
+              <strong>3b. Engagement Pod / Spider Trap (Right):</strong> Five accounts follow only each other and receive
+              one link from #1. Without random jumps (<em>c</em> &rarr; 1), rank cannot escape: at <code>c = 0.99</code>,
+              the 5-node pod hoards <strong>73.9%</strong> of all rank. Setting <code>c = 0.85</code> vents trapped rank
+              through the 15% random-jump valve, capping the pod at <strong>11.7%</strong>.
+            </p>
+          </figcaption>
+        </figure>
+
+        <!-- Exp 1 & Exp 2 Grid -->
+        <div class="two-col-equal" style="margin-bottom: 1.5rem;">
+          <!-- Experiment 1 + Experiment 2 Table -->
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Experiments 01 &amp; 02 &middot; Accuracy &amp; Damping Stability</span>
+                <h3>Solver Verification &amp; Damping Sweep (<em>c</em> = 0.70 to 0.99)</h3>
+              </div>
+            </div>
+
+            <div class="ste-callout" style="margin-top:0;">
+              <span class="ste-callout-tag">Experiment 1 Pass &middot; Independent Reference Check</span>
+              <p>
+                Largest absolute difference vs. <code>networkx.pagerank(tol=1e-12)</code>:
+                <strong><code>2.4 &times; 10⁻¹⁰</code></strong> on Social Media (2,000 nodes) and
+                <strong><code>7.8 &times; 10⁻¹⁰</code></strong> on Online Shop (40 nodes).
+              </p>
+            </div>
+
+            <div class="control-toolbar">
+              <span style="font-weight:600;">Inspect Network Sweep:</span>
+              <div class="segmented-tabs">
+                <button type="button" class="seg-btn active" id="exp2-tab-social" data-net="social">Social Media</button>
+                <button type="button" class="seg-btn" id="exp2-tab-shop" data-net="shop">Online Shop</button>
+              </div>
+            </div>
+
+            <div class="svg-stage" id="exp2-damping-svg-wrap"></div>
+            <div class="data-table-wrap" id="exp2-damping-table-wrap" style="margin-top:0.85rem;"></div>
+          </div>
+
+          <!-- Experiment 3 Interactive Gaming Simulator -->
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Experiment 03 &middot; Adversarial Stress Simulator</span>
+                <h3>Test Link-Farm Sybils &amp; Spider-Trap Hoarding</h3>
+              </div>
+            </div>
+
+            <!-- 3a Slider -->
+            <div class="control-toolbar">
+              <div class="slider-group">
+                <label for="farm-k-slider"><strong>3a. Fake Followers Bought (<em>k</em>):</strong></label>
+                <input type="range" id="farm-k-slider" min="0" max="500" step="5" value="100" />
+                <span class="mono-pill" id="farm-k-readout">k = 100 &rarr; Rank #27</span>
+              </div>
+            </div>
+            <p class="lead-ste" style="font-size:0.85rem; margin-bottom:0.65rem;">
+              Target account <code>a1100</code> starts at <strong>#1001</strong> (1 real follower).
+              Notice the steep diminishing returns: the jump from 100 to 500 fake followers gains only 18 places (#27 &rarr; #9).
+            </p>
+            <div class="svg-stage" id="exp3-farm-svg-wrap"></div>
+
+            <hr style="border:none; border-top:1px solid var(--rule-light); margin:1.25rem 0;" />
+
+            <!-- 3b Slider -->
+            <div class="control-toolbar">
+              <div class="slider-group">
+                <label for="trap-c-slider"><strong>3b. Pod Damping Factor (<em>c</em>):</strong></label>
+                <input type="range" id="trap-c-slider" min="0.50" max="0.99" step="0.01" value="0.85" />
+                <span class="mono-pill" id="trap-c-readout">c = 0.85 &rarr; 11.7% Pod Share</span>
+              </div>
+            </div>
+            <div class="svg-stage" id="exp3-trap-svg-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Experiment 4: Speed & Algorithmic Scaling -->
+        <div class="plate">
+          <div class="plate-header">
+            <div>
+              <span class="plate-tag">Experiment 04 &middot; Computational Complexity &amp; Speed</span>
+              <h3>Sparse Power Iteration <code>O(k &middot; |E|)</code> vs. Dense Direct Solve <code>O(N³)</code></h3>
+            </div>
+            <span class="mono-pill">858&times; Faster at N = 4,000</span>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div>
+              <p class="lead-ste" style="font-size:0.89rem; margin-bottom:0.9rem;">
+                Direct linear algebra builds the dense <em>N &times; N</em> matrix and solves
+                <code>(I &minus; cS)R = ((1&minus;c)/N)&middot;1</code>. Doubling <em>N</em> multiplies solve time by ~8&times;.
+                Sparse power iteration multiplies only the existing links <code>|E|</code>, staying below <strong>1 millisecond</strong> at 4,000 nodes.
+              </p>
+              <div class="svg-stage" id="exp4-speed-svg-wrap"></div>
+            </div>
+
+            <div>
+              <div class="data-table-wrap" id="exp4-speed-table-wrap"></div>
+
+              <div class="ste-callout" style="margin-top:1rem; margin-bottom:0;">
+                <span class="ste-callout-tag">Scale Extrapolator &middot; Why Dense Matrices Fail</span>
+                <div class="slider-group" style="margin: 0.5rem 0;">
+                  <label for="scale-n-select" style="font-size:0.82rem; font-weight:600;">Network Size <em>N</em>:</label>
+                  <select class="select-input" id="scale-n-select" style="width:auto; padding:0.3rem 0.55rem;">
+                    <option value="4000">4,000 accounts (Report Max)</option>
+                    <option value="100000" selected>100,000 accounts (Mid-Size App)</option>
+                    <option value="1000000">1,000,000 accounts (Large Platform)</option>
+                    <option value="10000000">10,000,000 products (Major Marketplace)</option>
+                  </select>
+                </div>
+                <p id="scale-extrapolation-text">
+                  At <strong>100,000 nodes</strong> (~330,000 links): Dense matrix RAM requires <strong>80.0 GB</strong>;
+                  Sparse CSC RAM requires <strong>~4.0 MB</strong> (20,000&times; smaller).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 07: ASD-STE100 SPECIFICATION & REPRODUCIBILITY AUDIT
+         ==================================================================== -->
+    <section class="section section-alt" id="ste100-audit">
+      <div class="container">
+        <div class="section-header">
+          <div class="folio-rubric">Section 07 &middot; Technical Writing Standard &amp; Logical Audit</div>
+          <h2>ASD-STE100 Controlled English &amp; <em>Reproducibility</em> Ledger</h2>
+          <p class="lead-ste">
+            ASD-STE100 (Simplified Technical English) was developed for aerospace maintenance to prevent human error.
+            Applying ASD-STE100 to machine learning reports makes mathematical assumptions auditable by engineers and business stakeholders alike.
+          </p>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <div>
+            <h3 style="margin-bottom:0.85rem;">How ASD-STE100 Clarifies Graph ML Concepts</h3>
+            <div class="ste-compare-list">
+              <div class="ste-pair">
+                <div class="ste-col-bad">
+                  <div class="ste-col-label">Uncontrolled Academic Prose</div>
+                  <p>
+                    &ldquo;Asymptotic stationary probability distributions over the column-stochastic transition topology
+                    are iteratively approximated via repeated matrix-vector multiplications.&rdquo;
+                  </p>
+                </div>
+                <div class="ste-col-good">
+                  <div class="ste-col-label">ASD-STE100 Controlled Rewrite</div>
+                  <p>
+                    &ldquo;Multiply the sparse vote matrix <em>A</em> by score vector <em>x</em> in each round.
+                    Stop when the total score change is below <code>10⁻⁸</code>.&rdquo;
+                  </p>
+                  <p class="ste-rule-note">Rules applied: Active imperative verb; &le; 20 words per step; zero 4-noun clusters.</p>
+                </div>
+              </div>
+
+              <div class="ste-pair">
+                <div class="ste-col-bad">
+                  <div class="ste-col-label">Uncontrolled Business Jargon</div>
+                  <p>
+                    &ldquo;Micro-influencers punch above their weight class when high-tier thought leaders organically
+                    amplify their niche content ecosystem.&rdquo;
+                  </p>
+                </div>
+                <div class="ste-col-good">
+                  <div class="ste-col-label">ASD-STE100 Controlled Rewrite</div>
+                  <p>
+                    &ldquo;An account with few followers achieves a high PageRank when top-ranked accounts link to very few specialists.&rdquo;
+                  </p>
+                  <p class="ste-rule-note">Rules applied: Zero idioms; one approved term per concept (account, follower, PageRank, link).</p>
+                </div>
+              </div>
+
+              <div class="ste-pair">
+                <div class="ste-col-bad">
+                  <div class="ste-col-label">Uncontrolled Passive Warning</div>
+                  <p>
+                    &ldquo;Rank distortion can potentially be experienced if closed-loop reciprocal linking topologies are
+                    evaluated under near-unity damping regimes.&rdquo;
+                  </p>
+                </div>
+                <div class="ste-col-good">
+                  <div class="ste-col-label">ASD-STE100 Controlled Rewrite</div>
+                  <p>
+                    &ldquo;WARNING: Do not set damping factor <em>c</em> near <code>1.0</code>.
+                    Closed engagement pods trap 73.9% of all rank at <code>c = 0.99</code>.&rdquo;
+                  </p>
+                  <p class="ste-rule-note">Rules applied: Explicit WARNING prefix; direct prohibition; exact quantitative consequence.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="plate">
+            <div class="plate-header">
+              <div>
+                <span class="plate-tag">Logical Validation Audit</span>
+                <h3>Notebook Verification Checklist</h3>
+              </div>
+            </div>
+            <table class="kv-table">
+              <tbody>
+                <tr><th>Source Notebook</th><td class="num">29 Cells Verified</td></tr>
+                <tr><th><code>social_media_accounts.csv</code></th><td class="num">2,000 rows</td></tr>
+                <tr><th><code>social_media_follows.csv</code></th><td class="num">6,587 rows</td></tr>
+                <tr><th><code>online_shop_products.csv</code></th><td class="num">40 rows</td></tr>
+                <tr><th><code>online_shop_clicks.csv</code></th><td class="num">187 rows</td></tr>
+                <tr><th>Probability Sum Check (<code>&Sigma;R</code>)</th><td class="num">1.00000000</td></tr>
+                <tr><th><code>a608</code> Sum vs. Solver</th><td class="num">6.109% == 6.109%</td></tr>
+                <tr><th><code>Power bank</code> Sum vs. Solver</th><td class="num">4.670% == 4.670%</td></tr>
+              </tbody>
+            </table>
+            <div class="ste-callout" style="margin-bottom:0;">
+              <span class="ste-callout-tag">Cross-Platform Audit Note</span>
+              <p>
+                Antigravity verified deterministic PRNG streams (<code>seed=2026</code>, <code>seed=7</code>, <code>seed=11</code>)
+                and pinned stable degree tie-breaking so every table, breakdowns, and 3D node height matches the report slides to 4 significant digits.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>PageRank Application on Commercial Case Report (ver 1)</strong><br />
+        MSc DAI-E Math Group Project &middot; Option 2: PageRank, Markov Chains &amp; Spectral Graph Analysis.<br />
+        Built and verified with <strong>Antigravity</strong> using ASD-STE100 Simplified Technical English.
+      </div>
+      <div style="font-family:var(--font-mono); font-size:0.78rem;">
+        Simulated commercial datasets (fictional personas &amp; catalog) &middot; Seeds: 2026, 7, 11.<br />
+        Zero external tracking &middot; Self-contained WebGL + Sparse JS Solver.
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="three_visuals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
