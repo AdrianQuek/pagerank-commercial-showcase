@@ -1,30 +1,235 @@
 /* ==========================================================================
-   app.js — Interactive Sparse Power-Iteration Engine, SVG Infographics,
-   Worked Score Breakdowns, Merchandising Lab, and Validation Experiments
+   app.js — Multi-Stage PageRank & Spectral Graph Analysis Controller
+   All SVG Diagrams Use Semantic Theme Variables (Light & Dark Themes)
+   Bit-Exact Sparse Power Iteration Engine + ASD-STE100 Interactive Labs
    ========================================================================== */
-
 (function () {
   "use strict";
 
   const DATA = window.PAGERANK_DATA;
   if (!DATA) return;
 
+  const STAGE_NAMES = [
+    "Overview",
+    "Stage 1 / 6",
+    "Stage 2 / 6",
+    "Stage 3 / 6",
+    "Stage 4 / 6",
+    "Stage 5 / 6",
+    "Stage 6 / 6"
+  ];
+
+  const ROADMAP_STAGES = [
+    {
+      stage: 1,
+      num: "STAGE 01",
+      stat: "2,000 + 40 nodes",
+      title: "Networks & Pipeline",
+      desc: "Inspect both network profiles, test the 5-node vote matrix, and view the 40-eigenvalue spectral gap.",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><rect x="4" y="12" width="24" height="18" rx="3" fill="var(--surface-subtle)" stroke="var(--primary)" stroke-width="1.4"/><line x1="28" y1="21" x2="46" y2="21" stroke="var(--border)" stroke-width="1.8"/><rect x="46" y="12" width="28" height="18" rx="3" fill="var(--surface-subtle)" stroke="var(--chart-3)" stroke-width="1.4"/><line x1="74" y1="21" x2="90" y2="21" stroke="var(--primary)" stroke-width="1.8"/><circle cx="103" cy="21" r="11" fill="var(--surface-subtle)" stroke="var(--chart-1)" stroke-width="1.4"/><circle cx="107" cy="21" r="2.8" fill="var(--chart-2)"/></svg>`
+    },
+    {
+      stage: 2,
+      num: "STAGE 02",
+      stat: "#84 → #2 jump",
+      title: "Case 1: Influencers",
+      desc: "Verify why a 12-follower coffee specialist beats a 228-follower tech reviewer in 28 rounds.",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><line x1="22" y1="6" x2="22" y2="36" stroke="var(--border)"/><line x1="98" y1="6" x2="98" y2="36" stroke="var(--border)"/><path d="M22 33 C55 33 65 11 98 11" fill="none" stroke="var(--chart-2)" stroke-width="2.4"/><path d="M22 14 C55 14 65 28 98 28" fill="none" stroke="var(--chart-1)" stroke-width="1.6"/><circle cx="22" cy="33" r="3" fill="var(--chart-2)"/><circle cx="98" cy="11" r="3.5" fill="var(--chart-2)"/></svg>`
+    },
+    {
+      stage: 3,
+      num: "STAGE 03",
+      stat: "52.1% in sinks",
+      title: "Case 2: Online Shop",
+      desc: "Separate flagship entry doors from charger and cable sinks, and run live cross-sell simulations.",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><rect x="8" y="5" width="104" height="8" rx="2" fill="var(--chart-3)" fill-opacity="0.3" stroke="var(--chart-3)"/><rect x="22" y="17" width="76" height="8" rx="2" fill="var(--chart-4)" fill-opacity="0.3" stroke="var(--chart-4)"/><rect x="36" y="29" width="48" height="9" rx="2" fill="var(--chart-1)" fill-opacity="0.35" stroke="var(--chart-1)"/></svg>`
+    },
+    {
+      stage: 4,
+      num: "STAGE 04",
+      stat: "2.4e-10 parity",
+      title: "Damping & Gaming Lab",
+      desc: "Sweep damping factor c = 0.70–0.99 and test 500-bot link farms versus closed 5-node spider traps.",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><rect x="12" y="29" width="16" height="8" rx="2" fill="var(--chart-1)"/><rect x="38" y="24" width="16" height="13" rx="2" fill="var(--chart-1)"/><rect x="64" y="16" width="16" height="21" rx="2" fill="var(--chart-2)"/><rect x="90" y="6" width="16" height="31" rx="2" fill="var(--chart-2)"/><line x1="6" y1="37" x2="114" y2="37" stroke="var(--border)"/></svg>`
+    },
+    {
+      stage: 5,
+      num: "STAGE 05",
+      stat: "858× speed-up",
+      title: "Speed & Complexity",
+      desc: "Compare O(k·|E|) sparse matrix-vector rounds (0.93 ms) against O(N³) dense linear solves (797.8 ms).",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><path d="M8 35 Q68 33 112 6" fill="none" stroke="var(--chart-3)" stroke-width="2.2"/><line x1="8" y1="35" x2="112" y2="34" stroke="var(--chart-1)" stroke-width="2.5"/><circle cx="112" cy="6" r="3" fill="var(--chart-3)"/><circle cx="112" cy="34" r="3" fill="var(--chart-1)"/></svg>`
+    },
+    {
+      stage: 6,
+      num: "STAGE 06",
+      stat: "6-Question Quiz",
+      title: "Data Files & Quiz",
+      desc: "Flip the 3D dataset contracts, inspect ASD-STE100 rewrites, and test mastery with six questions.",
+      svg: `<svg viewBox="0 0 120 42" width="120" height="42"><rect x="6" y="11" width="28" height="20" rx="3" fill="var(--surface-subtle)" stroke="var(--primary)"/><line x1="34" y1="21" x2="46" y2="21" stroke="var(--border)" stroke-width="1.8"/><rect x="46" y="11" width="28" height="20" rx="3" fill="var(--surface-subtle)" stroke="var(--border)"/><line x1="74" y1="21" x2="86" y2="21" stroke="var(--border)" stroke-width="1.8"/><rect x="86" y="11" width="28" height="20" rx="3" fill="var(--success)" fill-opacity="0.2" stroke="var(--success)"/></svg>`
+    }
+  ];
+
+  const PIPELINE_STEPS = {
+    index: {
+      title: "1. Clean and Index Edges",
+      text: "Remove self-links (a != b) and duplicate directed pairs with sorted({(a, b) ...}). Map each unique node name to an integer index 0 .. N−1 and build parallel source and destination integer arrays."
+    },
+    matrix: {
+      title: "2. Build Sparse Vote Matrix A",
+      text: "Compute out-degree |F_v| = np.bincount(src). Construct A = scipy.sparse.csc_matrix((1.0 / out[src], (dst, src)), shape=(N, N)). Each non-dangling column v sums to 1.0."
+    },
+    profile: {
+      title: "3. Profile Dead Ends and Loops",
+      text: "Record dead ends (out == 0), zero-inlink nodes, max in-degree, and the largest strongly connected component. Any dead end redistributes its score equally (1 / N) across all N nodes."
+    },
+    power: {
+      title: "4. Rank by Sparse Power Iteration",
+      text: "Start at x_0 = 1 / N. Each round computes y = c * (A @ x) + c * x[dangling].sum() / N + (1 - c) / N without ever forming a dense N × N matrix. Stop when ||y − x||₁ < 10⁻⁸."
+    }
+  };
+
+  const CREATOR_NOTES = {
+    a0: "Highest follower count (326) and #1 PageRank (6.80%). Follows only 2 accounts, making a0 the strongest single Kingmaker in the network.",
+    a608: "Ranks #84 by followers (only 12 followers), yet jumps to #2 overall (6.11%) because Food blogger (a0) and four other top hubs follow a608 selectively.",
+    a3: "Broad reach hub (269 followers, #3) with balanced authority (4.98%). Follows 10 accounts, so each outgoing endorsement carries 1/10 of its weight.",
+    a5: "Ranks #5 by followers (202) and rises to #4 by PageRank (4.51%), passing strong secondary endorsements to Tech reviewer (a1).",
+    a2: "Second-largest follower base (291 followers) and #5 PageRank (3.76%). Follows 4 accounts, passing 0.799% directly to Coffee specialist (a608).",
+    a346: "Niche specialist #2: holds only 16 followers (#62 by volume) but reaches #6 overall (3.66%) via selective endorsements from top hubs.",
+    a1401: "Niche specialist #3: holds only 7 followers (#144 by volume) yet ranks #7 overall (3.57%) — beating 228-follower Tech reviewer (a1).",
+    a1: "Fourth-largest account by volume (228 followers), yet drops to #8 in PageRank (3.54%) because 223 of its followers are minor accounts (median vote 0.0028%).",
+    a4: "Gaming hub with 197 followers (#6 by volume) and 2.19% PageRank (#9). Follows only 3 targets, passing 0.620% to a608.",
+    a6: "Consistent mid-top creator: #10 by followers (81) and #10 by PageRank (2.11%)."
+  };
+
+  const GLOSSARY_TERMS = [
+    {
+      term: "PageRank Score R(u)",
+      def: "The stationary fraction of time a random surfer spends at node u. All N scores are positive and sum to 1.0 (100% of network attention)."
+    },
+    {
+      term: "Vote Matrix A",
+      def: "Sparse N × N matrix where A[u, v] = 1 / |F_v| if node v links to node u, and 0 otherwise. Each non-empty column sums to 1."
+    },
+    {
+      term: "Damping Factor c",
+      def: "Probability (default 0.85) that the surfer follows an outgoing link in each step. With probability 1 − c (0.15), the surfer jumps uniformly to a random node."
+    },
+    {
+      term: "Dead End (Dangling Node)",
+      def: "A node with zero outgoing links (|F_v| = 0). PageRank treats a dead end as linking equally to all N nodes (weight 1 / N each) so probability is conserved."
+    },
+    {
+      term: "Power Iteration",
+      def: "Iterative method that multiplies sparse matrix A by vector x_k each round until ||x_{k+1} − x_k||₁ drops below tolerance 10⁻⁸."
+    },
+    {
+      term: "Perron–Frobenius Eigenvalue",
+      def: "For the positive column-stochastic Google matrix G, the largest eigenvalue is strictly λ₁ = 1, and its unique positive eigenvector is the PageRank vector R."
+    },
+    {
+      term: "Spectral Gap (1 − |λ₂|)",
+      def: "Difference between λ₁ = 1 and the second-largest eigenvalue magnitude |λ₂| ≤ c. A larger gap produces faster geometric convergence."
+    },
+    {
+      term: "Kendall Tau (τ)",
+      def: "Rank correlation score from −1 to +1: (concordant pairs − discordant pairs) / total pairs. Value 1.000 means identical ranking order."
+    },
+    {
+      term: "Link Farm (Sybil Attack)",
+      def: "Adding fake accounts that link to a target node. Because fake accounts have zero incoming links, each contributes only c(1−c)/(N+k) rank."
+    },
+    {
+      term: "Spider Trap (Engagement Pod)",
+      def: "A closed group of nodes that link only among themselves. Without random jumps (when c approaches 1), the group hoards incoming rank."
+    }
+  ];
+
+  const QUIZ_ITEMS = [
+    {
+      q: "1. Why does Coffee specialist (a608) with 12 followers outrank Tech reviewer (a1) with 228 followers?",
+      opts: [
+        "PageRank penalizes accounts that have more than 200 followers.",
+        "Top-scoring hubs like Food blogger (a0) follow a608 and split their votes across very few targets.",
+        "a608 is a dead-end account that absorbs random jumps.",
+        "Tech reviewer (a1) has self-links that are deleted in Step 1."
+      ],
+      ans: 1,
+      explain: "Food blogger (a0, 6.80%) follows only 2 accounts, passing 2.891% to a608 in one link. Most of a1's 228 followers have tiny scores (median vote 0.0028%)."
+    },
+    {
+      q: "2. In the online shop network, why do all 6 smartphones rank between #17 and #30?",
+      opts: [
+        "Smartphone pages have zero outgoing links.",
+        "Shoppers start on flagship devices and click outward to cases, chargers, and cables, where attention accumulates.",
+        "Smartphones are excluded from the Frequently Bought Together links.",
+        "Damping factor c = 0.85 resets smartphone scores to zero."
+      ],
+      ans: 1,
+      explain: "Smartphones act as browsing entry doors. Clicks flow downstream from phones to chargers and cases, and then into cables and power banks."
+    },
+    {
+      q: "3. How does the PageRank pipeline handle a dead-end node (out-degree |F_v| = 0)?",
+      opts: [
+        "It deletes the dead-end node before building matrix A.",
+        "It keeps all rank trapped on the dead-end node permanently.",
+        "It redistributes the dead-end node's score equally across all N nodes (1 / N each).",
+        "It sends all of the dead-end node's score to node 0."
+      ],
+      ans: 2,
+      explain: "Redistributing c * x[dangling].sum() / N makes the transition column-stochastic so total PageRank continues to sum to 1.0."
+    },
+    {
+      q: "4. Why did buying 500 fake followers fail to push mid-tier account a1100 into the Top 8?",
+      opts: [
+        "Duplicate links from fake accounts were removed.",
+        "Each fake account has zero followers of its own, so it passes only ~0.006% derived from its random-jump floor.",
+        "Power iteration stops before fake followers are counted.",
+        "Fake accounts have negative PageRank scores."
+      ],
+      ans: 1,
+      explain: "With zero incoming links, each fake bot holds only (1−c)/(N+k) rank, yielding steep diminishing returns (#1001 → #9 at 500 bots)."
+    },
+    {
+      q: "5. What happens to the 5-account closed engagement pod when damping factor c increases from 0.85 to 0.99?",
+      opts: [
+        "The pod's share of total rank jumps from 11.7% to 73.9% because the random-jump escape shrinks to 1%.",
+        "The pod's share drops to 0% because convergence slows down.",
+        "Kendall tau drops below zero.",
+        "The pod becomes disconnected from node a0."
+      ],
+      ans: 0,
+      explain: "A closed loop has no outgoing links back to the main graph; only the (1 − c) random jump vents trapped probability."
+    },
+    {
+      q: "6. Why is sparse power iteration 858× faster than solving (I − cS)R = b directly at N = 4,000?",
+      opts: [
+        "Power iteration skips nodes with fewer than 5 followers.",
+        "Sparse iteration multiplies only |E| = 13,175 non-zero links (~28 rounds) instead of O(N³) dense elimination on 16 million entries.",
+        "Direct linear solve requires 10,000 iterations.",
+        "Sparse iteration uses single-bit precision."
+      ],
+      ans: 1,
+      explain: "Sparse matrix-vector products scale as O(k · |E|), taking 0.93 ms vs. 797.8 ms for dense O(N³) Gaussian elimination."
+    }
+  ];
+
   /* ------------------------------------------------------------------------
-     Utility: Browser-Native Sparse Power Iteration (Bit-Exact with Notebook)
+     Browser-Native Sparse Power Iteration Solver
      ------------------------------------------------------------------------ */
   function solvePageRankSparse(numNodes, edgePairs, c, tol) {
     const damping = c !== undefined ? c : 0.85;
     const stopTol = tol !== undefined ? tol : 1e-8;
 
-    const uniqueKey = new Set();
+    const seen = new Set();
     const cleanEdges = [];
     for (let i = 0; i < edgePairs.length; i++) {
       const s = edgePairs[i][0];
       const d = edgePairs[i][1];
       if (s === d) continue;
       const key = s + "->" + d;
-      if (!uniqueKey.has(key)) {
-        uniqueKey.add(key);
+      if (!seen.has(key)) {
+        seen.add(key);
         cleanEdges.push([s, d]);
       }
     }
@@ -42,17 +247,14 @@
 
     const history = [Float64Array.from(x)];
     let rounds = 0;
-    const maxIter = 5000;
-
-    for (let k = 1; k <= maxIter; k++) {
+    for (let k = 1; k <= 5000; k++) {
       const y = new Float64Array(numNodes);
       let danglingSum = 0.0;
       for (let i = 0; i < numNodes; i++) {
         if (outDeg[i] === 0) danglingSum += x[i];
       }
-
-      const baseShare = (damping * danglingSum) / numNodes + (1.0 - damping) / numNodes;
-      for (let i = 0; i < numNodes; i++) y[i] = baseShare;
+      const base = (damping * danglingSum) / numNodes + (1.0 - damping) / numNodes;
+      for (let i = 0; i < numNodes; i++) y[i] = base;
 
       for (let e = 0; e < cleanEdges.length; e++) {
         const s = cleanEdges[e][0];
@@ -62,7 +264,6 @@
 
       let diff = 0.0;
       for (let i = 0; i < numNodes; i++) diff += Math.abs(y[i] - x[i]);
-
       x = y;
       if (k <= 25) history.push(Float64Array.from(x));
       rounds = k;
@@ -78,1068 +279,973 @@
       ranks[i] = higher + 1;
     }
 
-    return {
-      scores: x,
-      rounds: rounds,
-      outDeg: outDeg,
-      inDeg: inDeg,
-      ranks: ranks,
-      edgeCount: cleanEdges.length,
-      history: history
-    };
+    return { scores: x, rounds, outDeg, inDeg, ranks, edgeCount: cleanEdges.length, history };
   }
 
   /* ------------------------------------------------------------------------
-     1. Navigation Jump & Active Scroll Highlight
+     1. Multi-Stage Navigation, Theme Switcher & Glossary Drawer
      ------------------------------------------------------------------------ */
-  function initNavigation() {
-    const jumpSte = document.getElementById("btn-jump-ste100");
-    if (jumpSte) {
-      jumpSte.addEventListener("click", function () {
-        const target = document.getElementById("ste100-audit");
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-      });
-    }
+  let currentStage = 0;
 
-    const sections = ["overview", "pipeline", "influencers", "ecommerce", "lab-3d", "experiments"];
-    const links = {};
-    sections.forEach(function (id) {
-      const link = document.querySelector('.nav-link[href="#' + id + '"]');
-      if (link) links[id] = link;
+  function goToStage(idx) {
+    const next = Math.max(0, Math.min(6, Number(idx)));
+    currentStage = next;
+
+    document.querySelectorAll(".stage-panel").forEach((sec, i) => {
+      sec.classList.toggle("active", i === next);
+    });
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-stage")) === next);
     });
 
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (ent) {
-            if (ent.isIntersecting && links[ent.target.id]) {
-              Object.values(links).forEach(function (l) { l.classList.remove("active"); });
-              links[ent.target.id].classList.add("active");
-            }
-          });
-        },
-        { rootMargin: "-30% 0px -55% 0px" }
-      );
-      sections.forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) obs.observe(el);
+    const badge = document.getElementById("stageProgressBadge");
+    if (badge) badge.textContent = STAGE_NAMES[next];
+
+    const prevBtn = document.getElementById("prevStageBtn");
+    const nextBtn = document.getElementById("nextStageBtn");
+    if (prevBtn) prevBtn.disabled = next === 0;
+    if (nextBtn) {
+      if (next === 0) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = "Start Stage 1 →";
+      } else if (next < 6) {
+        nextBtn.disabled = false;
+        nextBtn.textContent = `Next: Stage ${next + 1} →`;
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Completed";
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  function initShell() {
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
+      btn.addEventListener("click", () => goToStage(btn.getAttribute("data-stage")));
+    });
+
+    const homeBtn = document.getElementById("brandHomeBtn");
+    if (homeBtn) {
+      homeBtn.addEventListener("click", () => goToStage(0));
+      homeBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goToStage(0); }
       });
+    }
+
+    const startBtn = document.getElementById("heroStartBtn");
+    if (startBtn) startBtn.addEventListener("click", () => goToStage(1));
+    const labBtn = document.getElementById("heroLabBtn");
+    if (labBtn) labBtn.addEventListener("click", () => goToStage(4));
+
+    document.getElementById("prevStageBtn").addEventListener("click", () => goToStage(currentStage - 1));
+    document.getElementById("nextStageBtn").addEventListener("click", () => goToStage(currentStage + 1));
+
+    /* Theme Toggle */
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const themeLbl = document.getElementById("themeToggleLabel");
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      themeLbl.textContent = next === "dark" ? "Light Theme" : "Dark Theme";
+      window.dispatchEvent(new Event("themechange"));
+    });
+
+    /* Hero 3D vs Editorial Art Toggle */
+    const v3dBtn = document.getElementById("heroView3dBtn");
+    const vArtBtn = document.getElementById("heroViewArtBtn");
+    const w3d = document.getElementById("hero3dWrap");
+    const wArt = document.getElementById("heroArtWrap");
+    const c3d = document.getElementById("hero3dControls");
+
+    v3dBtn.addEventListener("click", () => {
+      v3dBtn.classList.add("active");
+      vArtBtn.classList.remove("active");
+      w3d.classList.remove("hidden");
+      c3d.classList.remove("hidden");
+      wArt.classList.add("hidden");
+      window.dispatchEvent(new Event("resize"));
+    });
+    vArtBtn.addEventListener("click", () => {
+      vArtBtn.classList.add("active");
+      v3dBtn.classList.remove("active");
+      wArt.classList.remove("hidden");
+      w3d.classList.add("hidden");
+      c3d.classList.add("hidden");
+    });
+
+    /* Glossary Drawer */
+    const overlay = document.getElementById("glossaryOverlay");
+    const gList = document.getElementById("glossaryList");
+    gList.innerHTML = GLOSSARY_TERMS.map(
+      (g) =>
+        `<div class="glossary-item"><div style="font-weight:650;margin-bottom:3px;" class="mono text-primary">${g.term}</div><div class="text-muted">${g.def}</div></div>`
+    ).join("");
+
+    document.getElementById("openGlossaryBtn").addEventListener("click", () => overlay.classList.add("open"));
+    document.getElementById("closeGlossaryBtn").addEventListener("click", () => overlay.classList.remove("open"));
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("open");
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") overlay.classList.remove("open");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Stage 0: Roadmap Cards & Headline Summary Bars
+     ------------------------------------------------------------------------ */
+  function initHeroOverview() {
+    const grid = document.getElementById("heroRoadmapGrid");
+    if (grid) {
+      grid.innerHTML = ROADMAP_STAGES.map(
+        (s) => `
+        <button type="button" class="roadmap-card" data-jump="${s.stage}">
+          <div style="width:100%;">
+            <div class="roadmap-top">
+              <span class="roadmap-num">${s.num}</span>
+              <span class="roadmap-stat">${s.stat}</span>
+            </div>
+            <h3 class="roadmap-title">${s.title}</h3>
+            <p class="roadmap-desc">${s.desc}</p>
+          </div>
+          <div style="padding-top:4px;">${s.svg}</div>
+        </button>`
+      ).join("");
+
+      grid.querySelectorAll(".roadmap-card").forEach((card) => {
+        card.addEventListener("click", () => goToStage(card.getAttribute("data-jump")));
+      });
+    }
+
+    const sumSvg = document.getElementById("heroSummarySvg");
+    if (sumSvg) {
+      const items = [
+        { label: "Social #1: Food blogger (326 fol)", val: 6.80, max: 10, col: "var(--chart-1)" },
+        { label: "Social #2: Coffee specialist (12 fol!)", val: 6.11, max: 10, col: "var(--chart-2)" },
+        { label: "Social #8: Tech reviewer (228 fol)", val: 3.54, max: 10, col: "var(--chart-3)" },
+        { label: "Shop #1: USB-C cable 1m (10 links)", val: 9.44, max: 10, col: "var(--chart-1)" },
+        { label: "Shop #8: Power bank 20k (4 links)", val: 4.67, max: 10, col: "var(--chart-4)" }
+      ];
+      sumSvg.innerHTML = items
+        .map((it, idx) => {
+          const y = 14 + idx * 36;
+          const bw = (it.val / it.max) * 185;
+          return `
+            <text x="206" y="${y + 13}" text-anchor="end" fill="var(--text)" font-weight="${idx === 1 ? "700" : "500"}">${it.label}</text>
+            <rect x="216" y="${y}" width="185" height="16" rx="3" fill="var(--surface-subtle)" stroke="var(--border-subtle)"/>
+            <rect x="216" y="${y}" width="${bw.toFixed(1)}" height="16" rx="3" fill="${it.col}"/>
+            <text x="409" y="${y + 13}" fill="var(--text)" font-weight="700" class="mono">${it.val.toFixed(2)}%</text>`;
+        })
+        .join("");
     }
   }
 
   /* ------------------------------------------------------------------------
-     2. Interactive 5-Node Toy Matrix & Graph Sandbox (Section 02)
+     3. Stage 1: Pipeline Funnel, 5-Node Toy Matrix & Eigenvalue Disk
      ------------------------------------------------------------------------ */
-  function initToyPipelineSandbox() {
-    const svgWrap = document.getElementById("toy-graph-svg-wrap");
-    const matWrap = document.getElementById("toy-matrix-wrap");
-    const cSlider = document.getElementById("toy-c-slider");
-    const kSlider = document.getElementById("toy-k-slider");
-    const cVal = document.getElementById("toy-c-val");
-    const kVal = document.getElementById("toy-k-val");
-    const deadBtn = document.getElementById("toy-make-deadend");
-    const resetBtn = document.getElementById("toy-reset-btn");
+  function initStage1() {
+    const detailBox = document.getElementById("pipelineDetailBox");
+    const pipeNodes = document.querySelectorAll(".pipe-node");
 
-    if (!svgWrap || !matWrap) return;
+    function setPipeStep(key) {
+      const info = PIPELINE_STEPS[key];
+      if (!info || !detailBox) return;
+      detailBox.innerHTML = `<strong>${info.title}:</strong> <span class="text-muted">${info.text}</span>`;
+      pipeNodes.forEach((g) => {
+        const active = g.getAttribute("data-step") === key;
+        const rect = g.querySelector("rect");
+        rect.setAttribute("stroke", active ? "var(--primary)" : "var(--border)");
+        rect.setAttribute("stroke-width", active ? "2.4" : "1.5");
+      });
+    }
+    pipeNodes.forEach((g) => {
+      g.addEventListener("click", () => setPipeStep(g.getAttribute("data-step")));
+    });
+    setPipeStep("index");
+
+    /* 5-Node Toy Sandbox */
+    const graphWrap = document.getElementById("toyGraphWrap");
+    const matWrap = document.getElementById("toyMatrixWrap");
+    const cSlider = document.getElementById("toyCSlider");
+    const kSlider = document.getElementById("toyKSlider");
+    const cVal = document.getElementById("toyCVal");
+    const kVal = document.getElementById("toyKVal");
+    const deadBtn = document.getElementById("toyDeadBtn");
+    const resetBtn = document.getElementById("toyResetBtn");
 
     const nodes = [
-      { id: 0, code: "N0", name: "Hub A", x: 115, y: 72 },
-      { id: 1, code: "N1", name: "Specialist B", x: 315, y: 58 },
-      { id: 2, code: "N2", name: "Creator C", x: 465, y: 145 },
-      { id: 3, code: "N3", name: "Follower D", x: 315, y: 235 },
-      { id: 4, code: "N4", name: "Sink E", x: 115, y: 222 }
+      { id: 0, code: "N0", x: 90, y: 58 },
+      { id: 1, code: "N1", x: 250, y: 48 },
+      { id: 2, code: "N2", x: 380, y: 120 },
+      { id: 3, code: "N3", x: 250, y: 196 },
+      { id: 4, code: "N4", x: 90, y: 186 }
     ];
+    const candidateEdges = [[0, 1], [0, 4], [1, 2], [2, 0], [2, 1], [3, 0], [3, 1], [3, 4], [4, 1]];
+    let mask = [true, true, true, true, true, true, true, false, true];
 
-    const candidateEdges = [
-      [0, 1], [0, 4],
-      [1, 2],
-      [2, 0], [2, 1],
-      [3, 0], [3, 1], [3, 4],
-      [4, 1]
-    ];
-
-    let activeMask = [true, true, true, true, true, true, true, false, true];
-
-    function render() {
+    function renderToy() {
       const c = parseFloat(cSlider.value);
-      const kStep = parseInt(kSlider.value, 10);
+      const k = parseInt(kSlider.value, 10);
       cVal.textContent = c.toFixed(2);
+      kVal.textContent = k === 20 ? "k = 20 (Conv)" : `k = ${k}`;
 
-      const activeEdges = [];
-      candidateEdges.forEach(function (pair, idx) {
-        if (activeMask[idx]) activeEdges.push(pair);
-      });
+      const active = [];
+      candidateEdges.forEach((p, idx) => { if (mask[idx]) active.push(p); });
+      const res = solvePageRankSparse(5, active, c, 1e-10);
+      const vec = k < res.history.length ? res.history[k] : res.scores;
 
-      const res = solvePageRankSparse(5, activeEdges, c, 1e-10);
-      const vec =
-        kStep < res.history.length ? res.history[kStep] : res.scores;
-      kVal.textContent = kStep >= 20 ? "k = 20 (Converged)" : "Round k = " + kStep;
-
-      /* Render Interactive 5-Node SVG + Live Score Bars */
       let svg =
-        '<svg viewBox="0 0 680 290" role="img" aria-label="Interactive 5-node directed network">' +
-        "<defs>" +
-        '<marker id="arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
-        '<path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7c7b"/></marker>' +
-        '<marker id="arrow-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
-        '<path d="M 0 1 L 10 5 L 0 9 z" fill="#b4bec4"/></marker>' +
-        "</defs>";
+        `<svg viewBox="0 0 600 242" role="img" aria-label="Interactive 5-node vote network">` +
+        `<defs>` +
+        `<marker id="arr-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)"/></marker>` +
+        `<marker id="arr-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border)"/></marker>` +
+        `</defs>`;
 
-      /* Edges (clickable) */
-      candidateEdges.forEach(function (pair, idx) {
-        const s = nodes[pair[0]];
-        const d = nodes[pair[1]];
-        const on = activeMask[idx];
-        const dx = d.x - s.x;
-        const dy = d.y - s.y;
-        const len = Math.hypot(dx, dy);
-        const nx = -dy / len;
-        const ny = dx / len;
-        const curveOffset = 18;
-        const mx = (s.x + d.x) / 2 + nx * curveOffset;
-        const my = (s.y + d.y) / 2 + ny * curveOffset;
+      candidateEdges.forEach((pair, idx) => {
+        const s = nodes[pair[0]], d = nodes[pair[1]], on = mask[idx];
+        const dx = d.x - s.x, dy = d.y - s.y, len = Math.hypot(dx, dy);
+        const nx = -dy / len, ny = dx / len;
+        const mx = (s.x + d.x) / 2 + nx * 15, my = (s.y + d.y) / 2 + ny * 15;
+        const pad = 25;
+        const sx = s.x + (dx / len) * pad, sy = s.y + (dy / len) * pad;
+        const tx = d.x - (dx / len) * (pad + 4), ty = d.y - (dy / len) * (pad + 4);
 
-        const rPad = 29;
-        const sx = s.x + (dx / len) * rPad;
-        const sy = s.y + (dy / len) * rPad;
-        const tx = d.x - (dx / len) * (rPad + 4);
-        const ty = d.y - (dy / len) * (rPad + 4);
-
-        const stroke = on ? "#0e7c7b" : "#cbd2d6";
-        const width = on ? 2.6 : 1.4;
-        const dash = on ? "" : 'stroke-dasharray="4 4"';
-        const marker = on ? "url(#arrow-on)" : "url(#arrow-off)";
-
-        svg +=
-          '<g class="toy-edge-hit" data-eidx="' + idx + '" style="cursor:pointer">' +
-          '<path d="M ' + sx.toFixed(1) + " " + sy.toFixed(1) +
-          " Q " + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) +
-          '" fill="none" stroke="transparent" stroke-width="14"/>' +
-          '<path d="M ' + sx.toFixed(1) + " " + sy.toFixed(1) +
-          " Q " + mx.toFixed(1) + " " + my.toFixed(1) + " " + tx.toFixed(1) + " " + ty.toFixed(1) +
-          '" fill="none" stroke="' + stroke + '" stroke-width="' + width + '" ' + dash +
-          ' marker-end="' + marker + '"/>';
-
-        if (on && res.outDeg[pair[0]] > 0) {
-          const lx = 0.25 * sx + 0.5 * mx + 0.25 * tx;
-          const ly = 0.25 * sy + 0.5 * my + 0.25 * ty;
-          svg +=
-            '<rect x="' + (lx - 15).toFixed(1) + '" y="' + (ly - 9).toFixed(1) +
-            '" width="30" height="16" rx="3" fill="#fcfbf8" stroke="#d5d0c5"/>' +
-            '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) +
-            '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#121b21">1/' +
-            res.outDeg[pair[0]] + "</text>";
-        }
-        svg += "</g>";
+        svg += `<g class="toy-edge" data-idx="${idx}" style="cursor:pointer;">
+          <path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="transparent" stroke-width="14"/>
+          <path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="${on ? "var(--chart-1)" : "var(--border)"}" stroke-width="${on ? "2.1" : "1.3"}" ${on ? "" : 'stroke-dasharray="4 3"'} marker-end="${on ? "url(#arr-on)" : "url(#arr-off)"}"/>
+        </g>`;
       });
 
-      /* Nodes */
-      nodes.forEach(function (nd, i) {
+      nodes.forEach((nd, i) => {
         const pct = vec[i] * 100;
-        const isDangling = res.outDeg[i] === 0;
-        const rad = 22 + Math.sqrt(pct) * 1.45;
-        const fill = isDangling ? "#fdf2df" : "#fcfbf8";
-        const ring = isDangling ? "#c8821e" : "#0e7c7b";
-        svg +=
-          "<g>" +
-          '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="' + rad.toFixed(1) +
-          '" fill="' + fill + '" stroke="' + ring + '" stroke-width="2.5"/>' +
-          '<text x="' + nd.x + '" y="' + (nd.y - 3) +
-          '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#121b21">' +
-          nd.code + "</text>" +
-          '<text x="' + nd.x + '" y="' + (nd.y + 13) +
-          '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#095857">' +
-          pct.toFixed(1) + "%</text>" +
-          (isDangling
-            ? '<text x="' + nd.x + '" y="' + (nd.y + rad + 14) +
-              '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#a0620c">DEAD END (1/5)</text>'
-            : "") +
-          "</g>";
+        const dead = res.outDeg[i] === 0;
+        svg += `<g>
+          <circle cx="${nd.x}" cy="${nd.y}" r="23" fill="var(--surface)" stroke="${dead ? "var(--warning)" : "var(--primary)"}" stroke-width="2"/>
+          <text x="${nd.x}" y="${nd.y - 3}" text-anchor="middle" fill="var(--text)" font-weight="700" class="mono">${nd.code}</text>
+          <text x="${nd.x}" y="${nd.y + 12}" text-anchor="middle" fill="var(--primary)" class="mono">${pct.toFixed(1)}%</text>
+          ${dead ? `<text x="${nd.x}" y="${nd.y + 36}" text-anchor="middle" fill="var(--warning)" font-weight="700" class="mono">DEAD END (1/5)</text>` : ""}
+        </g>`;
       });
 
-      /* Right mini bar summary inside SVG */
-      svg +=
-        '<text x="518" y="32" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#5d6d78">LIVE SHARE</text>';
-      nodes.forEach(function (nd, i) {
+      /* Right side mini bars */
+      svg += `<text x="435" y="28" fill="var(--text-muted)" font-weight="700" class="mono">SHARE R(u)</text>`;
+      nodes.forEach((nd, i) => {
         const pct = vec[i] * 100;
-        const y = 52 + i * 42;
-        const bw = Math.max(3, pct * 1.55);
-        svg +=
-          '<text x="518" y="' + (y + 11) + '" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#121b21">' +
-          nd.code + "</text>" +
-          '<rect x="544" y="' + y + '" width="' + bw.toFixed(1) + '" height="14" rx="2" fill="#0e7c7b"/>' +
-          '<text x="' + (550 + bw).toFixed(1) + '" y="' + (y + 11) +
-          '" font-family="JetBrains Mono, monospace" font-size="11" fill="#394852">' +
-          pct.toFixed(1) + "%</text>";
+        const y = 44 + i * 36;
+        const bw = Math.max(2, pct * 1.9);
+        svg += `<text x="435" y="${y + 12}" fill="var(--text)" class="mono">${nd.code}</text>
+          <rect x="462" y="${y}" width="${bw.toFixed(1)}" height="14" rx="2" fill="var(--chart-1)"/>
+          <text x="${(468 + bw).toFixed(1)}" y="${y + 12}" fill="var(--text-muted)" class="mono">${pct.toFixed(1)}%</text>`;
       });
+      svg += `</svg>`;
+      graphWrap.innerHTML = svg;
 
-      svg += "</svg>";
-      svgWrap.innerHTML = svg;
-
-      svgWrap.querySelectorAll(".toy-edge-hit").forEach(function (el) {
-        el.addEventListener("click", function () {
-          const idx = parseInt(el.getAttribute("data-eidx"), 10);
-          activeMask[idx] = !activeMask[idx];
-          render();
+      graphWrap.querySelectorAll(".toy-edge").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = Number(el.getAttribute("data-idx"));
+          mask[idx] = !mask[idx];
+          renderToy();
         });
       });
 
-      /* Render 5x5 Stochastic Matrix S */
-      const adj = Array.from({ length: 5 }, function () { return Array(5).fill(0); });
-      activeEdges.forEach(function (pair) {
-        adj[pair[1]][pair[0]] = 1 / res.outDeg[pair[0]];
-      });
+      /* Matrix S Table */
+      const adj = Array.from({ length: 5 }, () => Array(5).fill(0));
+      active.forEach(([s, d]) => { adj[d][s] = 1 / res.outDeg[s]; });
 
-      let html = '<table class="matrix-table" aria-label="5 by 5 column stochastic vote matrix"><thead><tr><th>To \\ From</th>';
-      nodes.forEach(function (nd, j) {
-        html += "<th>" + nd.code + (res.outDeg[j] === 0 ? " (Dead)" : "") + "</th>";
-      });
-      html += "<th>Score R(u)</th></tr></thead><tbody>";
-
+      let html = `<table class="matrix-table"><thead><tr><th>To \\ From</th>`;
+      nodes.forEach((n, j) => { html += `<th>${n.code}${res.outDeg[j] === 0 ? "*" : ""}</th>`; });
+      html += `<th>R(u)</th></tr></thead><tbody>`;
       for (let u = 0; u < 5; u++) {
-        html += "<tr><th>" + nodes[u].code + "</th>";
+        html += `<tr><th>${nodes[u].code}</th>`;
         for (let v = 0; v < 5; v++) {
-          const isDangling = res.outDeg[v] === 0;
-          const val = isDangling ? 0.2 : adj[u][v];
-          const cls = isDangling
-            ? "matrix-cell-dangling"
-            : val > 0
-            ? "matrix-cell-active"
-            : "";
-          html += '<td class="' + cls + '">' + val.toFixed(2) + "</td>";
+          const dead = res.outDeg[v] === 0;
+          const val = dead ? 0.2 : adj[u][v];
+          const cls = dead ? "cell-dangling" : val > 0 ? "cell-pos" : "";
+          html += `<td class="${cls}">${val.toFixed(2)}</td>`;
         }
-        html += '<td style="font-weight:700;color:#095857">' + (vec[u] * 100).toFixed(2) + "%</td></tr>";
+        html += `<td style="font-weight:700;">${(vec[u] * 100).toFixed(2)}%</td></tr>`;
       }
-
-      html += '<tr><th>Col Sum</th>';
-      for (let v = 0; v < 5; v++) {
-        html += "<td>1.00</td>";
-      }
-      html += "<td><strong>100.00%</strong></td></tr></tbody></table>";
+      html += `<tr><th>Col Sum</th><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td><strong>100.00%</strong></td></tr></tbody></table>`;
       matWrap.innerHTML = html;
     }
 
-    cSlider.addEventListener("input", render);
-    kSlider.addEventListener("input", render);
-    deadBtn.addEventListener("click", function () {
-      /* Turn off outgoing edge [4, 1] (index 8) so N4 becomes a dead end! */
-      activeMask[8] = !activeMask[8];
-      deadBtn.textContent = activeMask[8] ? "Test Dead-End Node" : "Restore N4 Out-Link";
-      render();
+    cSlider.addEventListener("input", renderToy);
+    kSlider.addEventListener("input", renderToy);
+    deadBtn.addEventListener("click", () => {
+      mask[8] = !mask[8];
+      deadBtn.textContent = mask[8] ? "Test Dead-End Node" : "Restore N4 Link";
+      renderToy();
     });
-    resetBtn.addEventListener("click", function () {
-      activeMask = [true, true, true, true, true, true, true, false, true];
+    resetBtn.addEventListener("click", () => {
+      mask = [true, true, true, true, true, true, true, false, true];
       cSlider.value = "0.85";
       kSlider.value = "20";
       deadBtn.textContent = "Test Dead-End Node";
-      render();
+      renderToy();
     });
+    renderToy();
 
-    render();
+    /* Spectral Disk SVG */
+    const diskWrap = document.getElementById("spectralDiskWrap");
+    if (diskWrap) {
+      const cx = 190, cy = 152, R = 112;
+      let svg = `<svg viewBox="0 0 420 304" role="img" aria-label="Eigenvalues of the 40-product Google matrix">
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--surface-subtle)" stroke="var(--border)" stroke-width="1.5"/>
+        <circle cx="${cx}" cy="${cy}" r="${(R * 0.85).toFixed(1)}" fill="var(--surface)" stroke="var(--chart-1)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="${cx - R - 14}" y1="${cy}" x2="${cx + R + 18}" y2="${cy}" stroke="var(--border)"/>
+        <line x1="${cx}" y1="${cy - R - 14}" x2="${cx}" y2="${cy + R + 14}" stroke="var(--border)"/>
+        <text x="${cx + 6}" y="${cy - R - 4}" fill="var(--text-muted)" class="mono">+Im</text>
+        <text x="${cx + R + 6}" y="${cy + 14}" fill="var(--text)" class="mono">+1.0</text>
+        <text x="${cx - 56}" y="${cy - R * 0.85 + 15}" fill="var(--chart-1)" class="mono">|λ| ≤ 0.85</text>
+        <text x="312" y="46" fill="var(--chart-4)" font-weight="700" class="mono">Spectral Gap</text>
+        <text x="312" y="62" fill="var(--text-muted)" class="mono">1 − c = 0.15</text>
+        <line x1="308" y1="52" x2="${(cx + R * 0.92).toFixed(1)}" y2="${cy - 24}" stroke="var(--chart-4)" stroke-width="1.2"/>`;
+
+      DATA.shop.eigenvalues.forEach((pt, idx) => {
+        const px = cx + pt.re * R;
+        const py = cy - pt.im * R;
+        const col = idx === 0 ? "var(--chart-2)" : idx === 1 ? "var(--chart-4)" : "var(--chart-1)";
+        const rad = idx === 0 ? 5.6 : idx === 1 ? 4.6 : 3.2;
+        svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${rad}" fill="${col}" stroke="var(--surface)" stroke-width="0.9"/>`;
+      });
+      svg += `<text x="${cx + R - 4}" y="${cy - 10}" text-anchor="end" fill="var(--chart-2)" font-weight="700" class="mono">λ₁ = 1.00</text></svg>`;
+      diskWrap.innerHTML = svg;
+    }
   }
 
   /* ------------------------------------------------------------------------
-     3. Perron-Frobenius Eigenvalue Complex Disk SVG (Section 02)
+     4. Stage 2: Influencers Slopegraph, Scrubber, Inspector & Breakdown
      ------------------------------------------------------------------------ */
-  function renderSpectralDisk() {
-    const wrap = document.getElementById("spectral-disk-wrap");
-    if (!wrap) return;
-
-    const eigs = DATA.shop.eigenvalues;
-    const cx = 195;
-    const cy = 168;
-    const R = 120;
-
-    let svg =
-      '<svg viewBox="0 0 490 332" role="img" aria-label="Complex eigenvalue spectrum of the 40-product Google matrix">' +
-      '<rect x="0" y="0" width="490" height="332" fill="none"/>' +
-      /* Spectral Gap Shaded Annulus between |lambda|=0.85 and |lambda|=1.0 */
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="rgba(200, 130, 30, 0.09)" stroke="#121b21" stroke-width="1.4"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * 0.85).toFixed(1) + '" fill="#fcfbf8" stroke="#0e7c7b" stroke-width="1.6" stroke-dasharray="5 4"/>' +
-      /* Axes */
-      '<line x1="' + (cx - R - 20) + '" y1="' + cy + '" x2="' + (cx + R + 28) + '" y2="' + cy + '" stroke="#c5c0b4" stroke-width="1"/>' +
-      '<line x1="' + cx + '" y1="' + (cy - R - 18) + '" x2="' + cx + '" y2="' + (cy + R + 18) + '" stroke="#c5c0b4" stroke-width="1"/>' +
-      /* Labels */
-      '<text x="' + (cx + 6) + '" y="' + (cy - R - 6) + '" font-family="JetBrains Mono, monospace" font-size="11" fill="#5d6d78">+Im</text>' +
-      '<text x="' + (cx + R + 8) + '" y="' + (cy + 15) + '" font-family="JetBrains Mono, monospace" font-size="11" fill="#121b21">+1.0</text>' +
-      '<text x="' + (cx - 64) + '" y="' + (cy - R * 0.85 + 14) + '" font-family="JetBrains Mono, monospace" font-size="11" fill="#0e7c7b">|λ| ≤ c = 0.85</text>' +
-      '<text x="336" y="54" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9c6210">Spectral Gap</text>' +
-      '<text x="336" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#5d6d78">1 − c = 0.15</text>' +
-      '<line x1="330" y1="58" x2="' + (cx + R * 0.92).toFixed(1) + '" y2="' + (cy - 28) + '" stroke="#c8821e" stroke-width="1.2"/>';
-
-    eigs.forEach(function (pt, idx) {
-      const px = cx + pt.re * R;
-      const py = cy - pt.im * R;
-      const isPerron = idx === 0;
-      const isSecond = idx === 1;
-      const col = isPerron ? "#c8553d" : isSecond ? "#c8821e" : "#0e7c7b";
-      const rad = isPerron ? 6.2 : isSecond ? 5.2 : 3.6;
-      svg +=
-        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + rad +
-        '" fill="' + col + '" fill-opacity="' + (isPerron || isSecond ? "0.95" : "0.65") + '" stroke="#fcfbf8" stroke-width="1"/>';
-    });
-
-    svg +=
-      '<text x="' + (cx + R - 4) + '" y="' + (cy - 12) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9e3d28">λ₁ = 1.00 (Stationary R)</text>' +
-      "</svg>";
-
-    wrap.innerHTML = svg;
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Influencer Slopegraph + Round-by-Round Convergence Scrubber (Sec 03)
-     ------------------------------------------------------------------------ */
-  function initInfluencerVisuals() {
-    const slopeWrap = document.getElementById("slopegraph-svg-wrap");
-    const barsWrap = document.getElementById("inf-bars-svg-wrap");
-    const roundSlider = document.getElementById("inf-round-slider");
-    const roundLabel = document.getElementById("inf-round-label");
-    const residualEl = document.getElementById("inf-residual-readout");
-    const replayBtn = document.getElementById("inf-animate-btn");
-
+  function initStage2() {
     const top10 = DATA.influencer.top15.slice(0, 10);
 
-    /* A. Slopegraph comparing Follower Rank (left) vs PageRank Rank (right) */
+    /* A. Slopegraph */
+    const slopeWrap = document.getElementById("slopegraphWrap");
     if (slopeWrap) {
-      const folSorted = top10.slice().sort(function (a, b) { return a.followerRank - b.followerRank; });
-      const leftY = {};
-      folSorted.forEach(function (r, idx) { leftY[r.account] = 48 + idx * 31; });
-      const rightY = {};
-      top10.forEach(function (r, idx) { rightY[r.account] = 48 + idx * 31; });
+      const byFol = top10.slice().sort((a, b) => a.followerRank - b.followerRank);
+      const yL = {}, yR = {};
+      byFol.forEach((r, i) => { yL[r.account] = 42 + i * 28; });
+      top10.forEach((r, i) => { yR[r.account] = 42 + i * 28; });
 
-      let svg =
-        '<svg viewBox="0 0 670 365" role="img" aria-label="Slopegraph comparing rank by followers on the left with rank by PageRank on the right">' +
-        '<text x="214" y="24" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5d6d78">FOLLOWER RANK</text>' +
-        '<text x="436" y="24" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#095857">PAGERANK ORDER</text>' +
-        '<line x1="224" y1="34" x2="224" y2="345" stroke="#d5d0c5" stroke-width="1.2"/>' +
-        '<line x1="426" y1="34" x2="426" y2="345" stroke="#d5d0c5" stroke-width="1.2"/>';
+      let svg = `<svg viewBox="0 0 580 326" style="min-width:440px;" role="img" aria-label="Follower rank versus PageRank order">
+        <text x="190" y="20" text-anchor="end" fill="var(--text-muted)" font-weight="700" class="mono">FOLLOWER RANK</text>
+        <text x="376" y="20" text-anchor="start" fill="var(--primary)" font-weight="700" class="mono">PAGERANK ORDER</text>
+        <line x1="200" y1="28" x2="200" y2="310" stroke="var(--border)"/>
+        <line x1="366" y1="28" x2="366" y2="310" stroke="var(--border)"/>`;
 
-      top10.forEach(function (r) {
-        const y1 = leftY[r.account];
-        const y2 = rightY[r.account];
-        const isGem = r.isGem;
-        const dropped = r.rank > r.followerRank + 2;
-        const stroke = isGem ? "#c8821e" : dropped ? "#c8553d" : "#0e7c7b";
-        const sw = isGem ? 3.0 : 1.7;
-        const op = isGem ? 0.98 : 0.55;
-
-        svg +=
-          '<path d="M 224 ' + y1 + " C 296 " + y1 + ", 354 " + y2 + ", 426 " + y2 +
-          '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" opacity="' + op + '"/>' +
-          '<circle cx="224" cy="' + y1 + '" r="4" fill="' + stroke + '"/>' +
-          '<circle cx="426" cy="' + y2 + '" r="4.5" fill="' + stroke + '"/>' +
-          '<text x="214" y="' + (y1 + 4) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="' +
-          (isGem ? "#8c5709" : "#394852") + '" font-weight="' + (isGem ? "700" : "500") + '">#' +
-          r.followerRank + " " + r.persona + " (" + r.followers + ")</text>" +
-          '<text x="436" y="' + (y2 + 4) + '" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="' +
-          (isGem ? "#8c5709" : "#121b21") + '" font-weight="' + (isGem ? "700" : "600") + '">#' +
-          r.rank + " " + r.persona + " (" + r.prPct.toFixed(2) + "%)</text>";
+      top10.forEach((r) => {
+        const y1 = yL[r.account], y2 = yR[r.account];
+        const col = r.isGem ? "var(--chart-2)" : r.rank > r.followerRank + 2 ? "var(--chart-4)" : "var(--chart-1)";
+        const sw = r.isGem ? 2.6 : 1.5;
+        svg += `<path d="M 200 ${y1} C 265 ${y1}, 300 ${y2}, 366 ${y2}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${r.isGem ? "0.95" : "0.55"}"/>
+          <circle cx="200" cy="${y1}" r="3.5" fill="${col}"/>
+          <circle cx="366" cy="${y2}" r="3.8" fill="${col}"/>
+          <text x="192" y="${y1 + 4}" text-anchor="end" fill="${r.isGem ? "var(--chart-2)" : "var(--text-muted)"}" font-weight="${r.isGem ? "700" : "500"}">#${r.followerRank} ${r.persona} (${r.followers})</text>
+          <text x="374" y="${y2 + 4}" text-anchor="start" fill="${r.isGem ? "var(--chart-2)" : "var(--text)"}" font-weight="${r.isGem ? "700" : "600"}">#${r.rank} ${r.persona} (${r.prPct.toFixed(2)}%)</text>`;
       });
-
-      svg += "</svg>";
+      svg += `</svg>`;
       slopeWrap.innerHTML = svg;
     }
 
-    /* B. Round-by-Round Convergence Bars */
-    function renderRoundBars(k) {
-      if (!barsWrap) return;
+    /* B. Round-by-Round Scrubber */
+    const roundSlider = document.getElementById("infRoundSlider");
+    const roundLbl = document.getElementById("infRoundLabel");
+    const resLbl = document.getElementById("infResidualLabel");
+    const barsWrap = document.getElementById("infBarsWrap");
+
+    function renderInfRound(k) {
       const hist = DATA.influencer.roundHistory;
-      roundLabel.textContent = "Round " + k + " / 28";
-      if (k === 0) {
-        residualEl.textContent = "Initial uniform state: every account starts at 1 / 2,000 = 0.0500%";
-      } else {
-        const diff = hist.l1Diffs[k - 1];
-        residualEl.textContent =
-          "L1 Change ||x_" + k + " − x_" + (k - 1) + "||₁ = " + diff.toExponential(2) +
-          (k === 28 ? " (< 1e-8 converged!)" : "");
+      roundLbl.textContent = `Round ${k} / 28`;
+      resLbl.textContent =
+        k === 0 ? "Uniform start: 0.050%" : `L1 diff = ${hist.l1Diffs[k - 1].toExponential(2)}`;
+
+      const items = top10
+        .map((r) => ({ ...r, cur: hist.series[r.account][k] }))
+        .sort((a, b) => b.cur - a.cur);
+
+      barsWrap.innerHTML =
+        `<svg viewBox="0 0 480 282" role="img" aria-label="Top 10 PageRank bars at round ${k}">` +
+        items
+          .map((it, idx) => {
+            const y = 8 + idx * 27;
+            const bw = Math.max(2, (it.cur / 7.2) * 235);
+            const col = it.isGem ? "var(--chart-2)" : "var(--chart-1)";
+            return `<text x="172" y="${y + 13}" text-anchor="end" fill="var(--text)" font-weight="${it.isGem ? "700" : "500"}">${it.persona} (${it.followers})</text>
+              <rect x="180" y="${y + 1}" width="${bw.toFixed(1)}" height="15" rx="2.5" fill="${col}"/>
+              <text x="${(186 + bw).toFixed(1)}" y="${y + 13}" fill="var(--text)" font-weight="600" class="mono">${it.cur.toFixed(2)}%</text>`;
+          })
+          .join("") +
+        `</svg>`;
+    }
+
+    roundSlider.addEventListener("input", () => renderInfRound(Number(roundSlider.value)));
+    renderInfRound(28);
+
+    let timer = null;
+    document.getElementById("infReplayBtn").addEventListener("click", () => {
+      if (timer) clearInterval(timer);
+      let k = 0;
+      roundSlider.value = "0";
+      renderInfRound(0);
+      timer = setInterval(() => {
+        k++;
+        roundSlider.value = String(k);
+        renderInfRound(k);
+        if (k >= 28) { clearInterval(timer); timer = null; }
+      }, 130);
+    });
+
+    /* C. Clickable Top-10 Leaderboard & Creator Inspector */
+    const tbody = document.getElementById("infLeaderboardBody");
+    function selectCreator(accId) {
+      const r = top10.find((x) => x.account === accId) || top10[1];
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.classList.toggle("selected", tr.getAttribute("data-acc") === r.account);
+      });
+
+      document.getElementById("creatorBadge").textContent =
+        (r.isGem ? "NICHE SPECIALIST" : "MAJOR HUB") + ` · PR #${r.rank}`;
+      document.getElementById("creatorTitle").textContent = `${r.persona} (${r.account})`;
+      const shift = r.followerRank - r.rank;
+      document.getElementById("creatorShiftTag").textContent =
+        shift > 0 ? `+${shift} vs. followers` : shift < 0 ? `${shift} vs. followers` : "Same rank";
+
+      document.getElementById("creatorKpiGrid").innerHTML = `
+        <div class="cm-cell"><div class="cm-cell-label">PageRank</div><div class="cm-cell-val">${r.prPct.toFixed(2)}%</div></div>
+        <div class="cm-cell"><div class="cm-cell-label">Followers</div><div class="cm-cell-val">${r.followers}</div></div>
+        <div class="cm-cell"><div class="cm-cell-label">Follower Rank</div><div class="cm-cell-val">#${r.followerRank}</div></div>
+        <div class="cm-cell"><div class="cm-cell-label">Follows |F_v|</div><div class="cm-cell-val">${r.outLinks}</div></div>`;
+
+      document.getElementById("creatorGuidance").innerHTML =
+        `<strong>Commercial Verdict:</strong> <span class="text-muted">${CREATOR_NOTES[r.account] || ""}</span>`;
+
+      /* 2D Schematic fallback view */
+      const svg2d = document.getElementById("creator2dSvg");
+      if (svg2d) {
+        const col = r.isGem ? "var(--chart-2)" : "var(--chart-1)";
+        const rays = r.isGem ? 6 : 14;
+        let paths = "";
+        for (let i = 0; i < rays; i++) {
+          const yy = 16 + (i / Math.max(1, rays - 1)) * 100;
+          paths += `<path d="M 38 ${yy.toFixed(1)} C 115 ${yy.toFixed(1)}, 145 66, 222 66" fill="none" stroke="${col}" stroke-width="${r.isGem ? "2.4" : "1.1"}" opacity="${r.isGem ? "0.75" : "0.4"}"/>
+            <circle cx="38" cy="${yy.toFixed(1)}" r="${r.isGem ? "4.5" : "2.5"}" fill="${col}"/>`;
+        }
+        svg2d.innerHTML = `${paths}
+          <circle cx="236" cy="66" r="${14 + r.prPct * 1.5}" fill="var(--surface)" stroke="${col}" stroke-width="2.5"/>
+          <text x="236" y="70" text-anchor="middle" fill="var(--text)" font-weight="700" class="mono">${r.prPct.toFixed(2)}%</text>`;
       }
 
-      const items = top10.map(function (r) {
-        return {
-          account: r.account,
-          persona: r.persona,
-          followers: r.followers,
-          isGem: r.isGem,
-          val: hist.series[r.account][k]
-        };
-      });
-      items.sort(function (a, b) { return b.val - a.val; });
-
-      const maxX = 7.2;
-      let svg = '<svg viewBox="0 0 560 325" role="img" aria-label="Top 10 influencer PageRank bars at selected iteration round">';
-      items.forEach(function (it, idx) {
-        const y = 16 + idx * 30;
-        const barW = Math.max(2, (it.val / maxX) * 290);
-        const col = it.isGem ? "#c8821e" : "#0e7c7b";
-        svg +=
-          '<text x="192" y="' + (y + 15) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="' +
-          (it.isGem ? "700" : "500") + '" fill="#121b21">' +
-          it.persona + " (" + it.followers + ")</text>" +
-          '<rect x="202" y="' + (y + 2) + '" width="' + barW.toFixed(1) + '" height="18" rx="3" fill="' + col + '"/>' +
-          '<text x="' + (208 + barW).toFixed(1) + '" y="' + (y + 15) +
-          '" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#121b21">' +
-          it.val.toFixed(2) + "%</text>";
-      });
-      svg += "</svg>";
-      barsWrap.innerHTML = svg;
+      if (window.PR3D) window.PR3D.setCreator(r);
     }
 
-    if (roundSlider) {
-      roundSlider.addEventListener("input", function () {
-        renderRoundBars(parseInt(roundSlider.value, 10));
+    tbody.innerHTML = top10
+      .map(
+        (r) => `<tr class="clickable" data-acc="${r.account}">
+          <td class="num"><strong>#${r.rank}</strong></td>
+          <td><strong>${r.persona}</strong> <span class="mono text-muted">(${r.account})</span>${r.isGem ? ` <span class="ste-tag" style="color:var(--chart-2);">Gem</span>` : ""}</td>
+          <td class="num"><strong>${r.prPct.toFixed(2)}%</strong></td>
+          <td class="num">${r.followers}</td>
+          <td class="num">#${r.followerRank}</td>
+        </tr>`
+      )
+      .join("");
+
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      tr.addEventListener("click", () => selectCreator(tr.getAttribute("data-acc")));
+    });
+
+    const c3Btn = document.getElementById("creatorView3dBtn");
+    const c2Btn = document.getElementById("creatorView2dBtn");
+    c3Btn.addEventListener("click", () => {
+      c3Btn.classList.add("active"); c2Btn.classList.remove("active");
+      document.getElementById("creator3dWrap").classList.remove("hidden");
+      document.getElementById("creator2dWrap").classList.add("hidden");
+      window.dispatchEvent(new Event("resize"));
+    });
+    c2Btn.addEventListener("click", () => {
+      c2Btn.classList.add("active"); c3Btn.classList.remove("active");
+      document.getElementById("creator2dWrap").classList.remove("hidden");
+      document.getElementById("creator3dWrap").classList.add("hidden");
+    });
+
+    selectCreator("a608");
+
+    /* D. Worked Breakdown Waterfall & Table */
+    const wfWrap = document.getElementById("breakdownWaterfallWrap");
+    const bdTblWrap = document.getElementById("breakdownTableWrap");
+
+    function renderBreakdown(key) {
+      document.querySelectorAll(".bd-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-bd") === key);
       });
-      renderRoundBars(28);
-    }
 
-    let animTimer = null;
-    if (replayBtn) {
-      replayBtn.addEventListener("click", function () {
-        if (animTimer) clearInterval(animTimer);
-        let cur = 0;
-        roundSlider.value = "0";
-        renderRoundBars(0);
-        animTimer = setInterval(function () {
-          cur++;
-          roundSlider.value = String(cur);
-          renderRoundBars(cur);
-          if (cur >= 28) {
-            clearInterval(animTimer);
-            animTimer = null;
-          }
-        }, 140);
-      });
-    }
-
-    /* C. Worked Score Breakdown Sankey & Table (a608 vs a1) */
-    const sankeyWrap = document.getElementById("sankey-breakdown-wrap");
-    const tableWrap = document.getElementById("table-breakdown-wrap");
-    const btn608 = document.getElementById("btn-bd-a608");
-    const btnA1 = document.getElementById("btn-bd-a1");
-
-    function renderBreakdown(target) {
-      btn608.classList.toggle("active", target === "a608");
-      btnA1.classList.toggle("active", target === "a1");
-
-      if (target === "a608") {
+      if (key === "a608") {
         const bd = DATA.influencer.breakdownA608;
-        const topSources = bd.rows.slice(0, 7);
-        const restVote = bd.rows.slice(7).reduce(function (acc, r) { return acc + r.votePassedPct; }, 0);
-        const displayRows = topSources.concat([
-          { source: "5 minor followers + random jump", sourceScorePct: null, outLinks: null, votePassedPct: restVote + bd.jumpPct }
+        const bars = bd.rows.slice(0, 7).concat([
+          { source: "5 smaller followers + jump", votePassedPct: 0.312 + bd.jumpPct }
         ]);
+        wfWrap.innerHTML =
+          `<svg viewBox="0 0 460 250" role="img" aria-label="Vote contributions into Coffee specialist a608">` +
+          bars
+            .map((r, i) => {
+              const y = 12 + i * 29;
+              const bw = Math.max(3, (r.votePassedPct / 3.1) * 205);
+              return `<text x="195" y="${y + 13}" text-anchor="end" fill="var(--text)" font-weight="${i === 0 ? "700" : "500"}">${r.source}</text>
+                <rect x="204" y="${y + 1}" width="${bw.toFixed(1)}" height="15" rx="2.5" fill="${i === 0 ? "var(--chart-2)" : "var(--chart-1)"}"/>
+                <text x="${(210 + bw).toFixed(1)}" y="${y + 13}" fill="var(--text)" font-weight="600" class="mono">+${r.votePassedPct.toFixed(3)}%</text>`;
+            })
+            .join("") +
+          `</svg>`;
 
-        let svg = '<svg viewBox="0 0 600 340" role="img" aria-label="Proportional vote flow diagram into Coffee specialist a608">';
-        let curRightY = 58;
-        const totalHeight = 220;
-
-        svg +=
-          '<rect x="415" y="58" width="26" height="' + totalHeight + '" rx="4" fill="#c8821e"/>' +
-          '<text x="452" y="155" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#121b21">Coffee specialist</text>' +
-          '<text x="452" y="176" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#8c5709">6.109% Total (#2)</text>' +
-          '<text x="452" y="196" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#5d6d78">12 followers (#84)</text>';
-
-        displayRows.forEach(function (r, idx) {
-          const h = Math.max(4, (r.votePassedPct / bd.totalPct) * totalHeight);
-          const leftY = 24 + idx * 39;
-          const midY1 = leftY + 11;
-          const midY2 = curRightY + h / 2;
-          const col = idx === 0 ? "#0e7c7b" : idx < 5 ? "#249c9a" : "#8fa3af";
-
-          svg +=
-            '<path d="M 235 ' + midY1.toFixed(1) + " C 325 " + midY1.toFixed(1) + ", 335 " + midY2.toFixed(1) +
-            ", 415 " + midY2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + Math.max(2.5, h * 0.85).toFixed(1) + '" opacity="0.62"/>' +
-            '<rect x="218" y="' + (leftY + 3) + '" width="17" height="16" rx="2" fill="' + col + '"/>' +
-            '<text x="210" y="' + (leftY + 15) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="' +
-            (idx === 0 ? "700" : "500") + '" fill="#121b21">' + r.source + "</text>" +
-            '<text x="244" y="' + (leftY + 15) + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#121b21">+' +
-            r.votePassedPct.toFixed(3) + "%</text>";
-
-          curRightY += h;
+        let html = `<table class="data-table tabular"><thead><tr><th>Follower Source</th><th class="num">Its Score %</th><th class="num">|F_v|</th><th class="num">Vote Passed %</th></tr></thead><tbody>`;
+        bd.rows.slice(0, 7).forEach((r) => {
+          html += `<tr><td>${r.source}</td><td class="num">${r.sourceScorePct.toFixed(2)}%</td><td class="num">${r.outLinks}</td><td class="num"><strong>${r.votePassedPct.toFixed(3)}%</strong></td></tr>`;
         });
-
-        svg += "</svg>";
-        sankeyWrap.innerHTML = svg;
-
-        let tbl =
-          '<table class="data-table"><thead><tr><th>Follower Source</th><th class="num">Its PR %</th><th class="num">Follows |F_v|</th><th class="num">Vote Passed %</th></tr></thead><tbody>';
-        bd.rows.slice(0, 8).forEach(function (r, idx) {
-          tbl +=
-            '<tr class="' + (idx === 0 ? "row-highlight" : "") + '"><td>' + r.source + '</td><td class="num">' +
-            r.sourceScorePct.toFixed(2) + '%</td><td class="num">' + r.outLinks + '</td><td class="num"><strong>' +
-            r.votePassedPct.toFixed(3) + "%</strong></td></tr>";
-        });
-        tbl +=
-          '<tr><td>4 smallest followers + random jump (0.0075%)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.179%</td></tr>' +
-          '<tr class="row-highlight"><td><strong>Exact Converged Total</strong></td><td class="num"></td><td class="num"><strong>12 links</strong></td><td class="num"><strong>6.109%</strong></td></tr></tbody></table>';
-        tableWrap.innerHTML = tbl;
+        html += `<tr><td>5 smaller followers + jump (0.0075%)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.320%</td></tr>
+          <tr class="selected"><td><strong>Total (Matches Solver 6.109%)</strong></td><td class="num"></td><td class="num"><strong>12</strong></td><td class="num"><strong>6.109%</strong></td></tr></tbody></table>`;
+        bdTblWrap.innerHTML = html;
       } else {
         const bd = DATA.influencer.breakdownA1;
-        const groups = bd.topRows.concat([
-          { source: "223 smaller followers (median 0.0028% each!)", votePassedPct: bd.remainingVoteSumPct + bd.jumpPct }
+        const bars = bd.topRows.concat([
+          { source: "223 minor followers (med 0.0028%)", votePassedPct: bd.remainingVoteSumPct },
+          { source: "Random jump (1−c)/N", votePassedPct: bd.jumpPct }
         ]);
+        wfWrap.innerHTML =
+          `<svg viewBox="0 0 460 230" role="img" aria-label="Vote contributions into Tech reviewer a1">` +
+          bars
+            .map((r, i) => {
+              const y = 14 + i * 30;
+              const bw = Math.max(3, (r.votePassedPct / 2.2) * 205);
+              return `<text x="202" y="${y + 13}" text-anchor="end" fill="var(--text)">${r.source}</text>
+                <rect x="210" y="${y + 1}" width="${bw.toFixed(1)}" height="15" rx="2.5" fill="${i === 5 ? "var(--chart-3)" : "var(--chart-1)"}"/>
+                <text x="${(216 + bw).toFixed(1)}" y="${y + 13}" fill="var(--text)" font-weight="600" class="mono">+${r.votePassedPct.toFixed(3)}%</text>`;
+            })
+            .join("") +
+          `</svg>`;
 
-        let svg = '<svg viewBox="0 0 600 320" role="img" aria-label="Proportional vote flow diagram into Tech reviewer a1">';
-        const totalHeight = 180;
-        let curRightY = 70;
-
-        svg +=
-          '<rect x="415" y="70" width="26" height="' + totalHeight + '" rx="4" fill="#5b6b82"/>' +
-          '<text x="452" y="146" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#121b21">Tech reviewer (a1)</text>' +
-          '<text x="452" y="167" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#394852">3.537% Total (#8)</text>' +
-          '<text x="452" y="187" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#9e3d28">228 followers (#4)</text>';
-
-        groups.forEach(function (r, idx) {
-          const h = Math.max(5, (r.votePassedPct / bd.totalPct) * totalHeight);
-          const leftY = 30 + idx * 44;
-          const midY1 = leftY + 11;
-          const midY2 = curRightY + h / 2;
-          const col = idx < 5 ? "#0e7c7b" : "#9aa8b0";
-
-          svg +=
-            '<path d="M 255 ' + midY1.toFixed(1) + " C 335 " + midY1.toFixed(1) + ", 345 " + midY2.toFixed(1) +
-            ", 415 " + midY2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + Math.max(2.5, h * 0.85).toFixed(1) + '" opacity="0.58"/>' +
-            '<text x="246" y="' + (leftY + 15) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#121b21">' +
-            r.source + "</text>" +
-            '<text x="262" y="' + (leftY + 15) + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#121b21">+' +
-            r.votePassedPct.toFixed(3) + "%</text>";
-
-          curRightY += h;
+        let html = `<table class="data-table tabular"><thead><tr><th>Top 5 of 228 Followers</th><th class="num">Its Score %</th><th class="num">|F_v|</th><th class="num">Vote Passed %</th></tr></thead><tbody>`;
+        bd.topRows.forEach((r) => {
+          html += `<tr><td>${r.source}</td><td class="num">${r.sourceScorePct.toFixed(2)}%</td><td class="num">${r.outLinks}</td><td class="num">${r.votePassedPct.toFixed(3)}%</td></tr>`;
         });
-
-        svg += "</svg>";
-        sankeyWrap.innerHTML = svg;
-
-        let tbl =
-          '<table class="data-table"><thead><tr><th>Top 5 of 228 Followers</th><th class="num">Its PR %</th><th class="num">Follows |F_v|</th><th class="num">Vote Passed %</th></tr></thead><tbody>';
-        bd.topRows.forEach(function (r) {
-          tbl +=
-            "<tr><td>" + r.source + '</td><td class="num">' + r.sourceScorePct.toFixed(2) +
-            '%</td><td class="num">' + r.outLinks + '</td><td class="num">' + r.votePassedPct.toFixed(3) + "%</td></tr>";
-        });
-        tbl +=
-          '<tr class="row-warn"><td><strong>+ 223 low-rank followers</strong> (median 0.0028%)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">1.959%</td></tr>' +
-          '<tr><td>Random-jump share (1−c)/N</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.0075%</td></tr>' +
-          '<tr class="row-highlight"><td><strong>Exact Converged Total</strong></td><td class="num"></td><td class="num"><strong>228 links</strong></td><td class="num"><strong>3.537%</strong></td></tr></tbody></table>';
-        tableWrap.innerHTML = tbl;
+        html += `<tr><td>+ 223 smaller followers (median 0.0028%)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">1.959%</td></tr>
+          <tr><td>Random-jump share (1−c)/N</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.0075%</td></tr>
+          <tr class="selected"><td><strong>Total (Matches Solver 3.537%)</strong></td><td class="num"></td><td class="num"><strong>228</strong></td><td class="num"><strong>3.537%</strong></td></tr></tbody></table>`;
+        bdTblWrap.innerHTML = html;
       }
     }
 
-    btn608.addEventListener("click", function () { renderBreakdown("a608"); });
-    btnA1.addEventListener("click", function () { renderBreakdown("a1"); });
+    document.querySelectorAll(".bd-btn").forEach((b) => {
+      b.addEventListener("click", () => renderBreakdown(b.getAttribute("data-bd")));
+    });
     renderBreakdown("a608");
   }
 
   /* ------------------------------------------------------------------------
-     5. Online Shop Category Chart, Power Bank Table & Live Merchandising Sim
+     5. Stage 3: Online Shop Worked Derivation & Live Merchandising Simulator
      ------------------------------------------------------------------------ */
-  function initOnlineShopSection() {
-    const catWrap = document.getElementById("shop-category-svg-wrap");
-    const pbWrap = document.getElementById("powerbank-table-wrap");
-    const simTableWrap = document.getElementById("shop-sim-table-wrap");
-    const scenarioSelect = document.getElementById("shop-scenario-select");
-    const fromSelect = document.getElementById("shop-custom-from");
-    const toSelect = document.getElementById("shop-custom-to");
-    const cSlider = document.getElementById("shop-sim-c");
-    const cValEl = document.getElementById("shop-sim-c-val");
-    const addBtn = document.getElementById("btn-add-custom-link");
-    const resetBtn = document.getElementById("btn-reset-shop-sim");
-    const statusPill = document.getElementById("shop-sim-status");
-    const customBadge = document.getElementById("custom-links-badge");
-
-    const baseNodes = DATA.shop.nodes.slice().sort(function (a, b) { return a.idx - b.idx; });
-    const baseEdgePairs = DATA.shop.edges.map(function (e) { return [e.srcIdx, e.dstIdx]; });
-
-    /* A. Category Attention Bar Infographic */
-    if (catWrap) {
-      const totals = {};
-      const counts = {};
-      baseNodes.forEach(function (n) {
-        totals[n.category] = (totals[n.category] || 0) + n.prExactPct;
-        counts[n.category] = (counts[n.category] || 0) + 1;
-      });
-      const catArr = Object.keys(totals)
-        .map(function (k) { return { cat: k, pct: totals[k], count: counts[k] }; })
-        .sort(function (a, b) { return b.pct - a.pct; });
-
-      let svg = '<svg viewBox="0 0 540 340" role="img" aria-label="Category share of shopper attention across 11 online shop categories">';
-      catArr.forEach(function (item, i) {
-        const y = 14 + i * 29;
-        const w = Math.max(3, (item.pct / 28) * 265);
-        const isSink = item.cat === "Charger" || item.cat === "Cable" || item.cat === "Power bank";
-        const isEntry = item.cat === "Smartphone" || item.cat === "Laptop" || item.cat === "Tablet";
-        const col = isSink ? "#0e7c7b" : isEntry ? "#688292" : "#c8821e";
-
-        svg +=
-          '<text x="175" y="' + (y + 15) + '" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="' +
-          (isSink ? "700" : "500") + '" fill="#121b21">' + item.cat + " (" + item.count + ")</text>" +
-          '<rect x="185" y="' + (y + 2) + '" width="' + w.toFixed(1) + '" height="17" rx="3" fill="' + col + '"/>' +
-          '<text x="' + (192 + w).toFixed(1) + '" y="' + (y + 15) +
-          '" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#121b21">' +
-          item.pct.toFixed(2) + "%</text>";
-      });
-      svg += "</svg>";
-      catWrap.innerHTML = svg;
-    }
-
-    /* B. Power bank 20,000mAh worked breakdown */
+  function initStage3() {
+    const pbWrap = document.getElementById("powerBankTableWrap");
     if (pbWrap) {
       const pb = DATA.shop.breakdownPowerBank;
-      let html =
-        '<table class="data-table"><thead><tr><th>Linking Product</th><th class="num">Its PR %</th><th class="num">Out-Links</th><th class="num">Vote Passed %</th></tr></thead><tbody>';
-      pb.rows.forEach(function (r, idx) {
-        html +=
-          '<tr class="' + (idx < 2 ? "row-highlight" : "") + '"><td>' + r.source +
-          '</td><td class="num">' + r.sourceScorePct.toFixed(2) + '%</td><td class="num">' +
-          r.outLinks + '</td><td class="num"><strong>' + r.votePassedPct.toFixed(3) + "%</strong></td></tr>";
+      let html = `<table class="data-table tabular"><thead><tr><th>Source Product</th><th class="num">Its PR %</th><th class="num">Out-Links</th><th class="num">Vote Passed %</th></tr></thead><tbody>`;
+      pb.rows.forEach((r) => {
+        html += `<tr><td>${r.source}</td><td class="num">${r.sourceScorePct.toFixed(2)}%</td><td class="num">${r.outLinks}</td><td class="num"><strong>${r.votePassedPct.toFixed(3)}%</strong></td></tr>`;
       });
-      html +=
-        '<tr><td>Random-jump share (1 − 0.85) / 40</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.375%</td></tr>' +
-        '<tr class="row-highlight"><td><strong>Power bank 20,000mAh (#8)</strong></td><td class="num"></td><td class="num"><strong>4 links</strong></td><td class="num"><strong>4.670%</strong></td></tr></tbody></table>';
+      html += `<tr><td>Random jump (1 − 0.85) / 40</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">0.375%</td></tr>
+        <tr class="selected"><td><strong>Power bank 20,000mAh (#8)</strong></td><td class="num"></td><td class="num"><strong>4</strong></td><td class="num"><strong>4.670%</strong></td></tr></tbody></table>`;
       pbWrap.innerHTML = html;
     }
 
-    /* C. Populate Product Dropdowns & Run Live Browser Solver */
-    baseNodes.forEach(function (n) {
-      const opt1 = document.createElement("option");
-      opt1.value = String(n.idx);
-      opt1.textContent = n.product + " (" + n.category + ")";
-      fromSelect.appendChild(opt1);
+    const baseNodes = DATA.shop.nodes.slice().sort((a, b) => a.idx - b.idx);
+    const basePairs = DATA.shop.edges.map((e) => [e.srcIdx, e.dstIdx]);
 
-      const opt2 = document.createElement("option");
-      opt2.value = String(n.idx);
-      opt2.textContent = n.product + " (" + n.category + ")";
-      if (n.product === "Foldable phone") opt2.selected = true;
-      toSelect.appendChild(opt2);
+    const scenSel = document.getElementById("shopScenarioSelect");
+    const fromSel = document.getElementById("shopFromSelect");
+    const toSel = document.getElementById("shopToSelect");
+    const cSlider = document.getElementById("shopCSlider");
+    const cVal = document.getElementById("shopCVal");
+    const badge = document.getElementById("shopSimBadge");
+    const countTag = document.getElementById("customLinkCountTag");
+    const tblWrap = document.getElementById("shopSimTableWrap");
+
+    baseNodes.forEach((n) => {
+      const o1 = document.createElement("option");
+      o1.value = String(n.idx);
+      o1.textContent = `${n.product} (${n.category})`;
+      fromSel.appendChild(o1);
+
+      const o2 = document.createElement("option");
+      o2.value = String(n.idx);
+      o2.textContent = `${n.product} (${n.category})`;
+      if (n.product === "Foldable phone") o2.selected = true;
+      toSel.appendChild(o2);
     });
 
     let customLinks = [];
+    const idxByName = (nm) => (baseNodes.find((x) => x.product === nm) || baseNodes[0]).idx;
 
-    function findIdxByName(prodName) {
-      const found = baseNodes.find(function (n) { return n.product === prodName; });
-      return found ? found.idx : 0;
-    }
-
-    function runShopSimulation() {
-      const scenario = scenarioSelect.value;
+    function runSim() {
       const c = parseFloat(cSlider.value);
-      cValEl.textContent = c.toFixed(2);
+      cVal.textContent = c.toFixed(2);
+      const edges = basePairs.slice();
+      const sc = scenSel.value;
 
-      const edges = baseEdgePairs.slice();
-
-      if (scenario === "foldable-promo") {
-        const foldIdx = findIdxByName("Foldable phone");
-        baseNodes.forEach(function (n) {
-          if (n.category === "Charger" || n.category === "Cable") {
-            edges.push([n.idx, foldIdx]);
-          }
-        });
-      } else if (scenario === "smartwatch-bundle") {
-        const swIdx = findIdxByName("Smartwatch");
-        baseNodes.forEach(function (n) {
-          if (n.category === "Case" || n.category === "Headphones") {
-            edges.push([n.idx, swIdx]);
-          }
-        });
-      } else if (scenario === "laptop-dock") {
-        const hubIdx = findIdxByName("USB-C hub");
-        baseNodes.forEach(function (n) {
-          if (n.category === "Laptop" || n.category === "Cable") {
-            edges.push([n.idx, hubIdx]);
-          }
-        });
+      if (sc === "foldable-promo") {
+        const t = idxByName("Foldable phone");
+        baseNodes.forEach((n) => { if (n.category === "Charger" || n.category === "Cable") edges.push([n.idx, t]); });
+      } else if (sc === "smartwatch-bundle") {
+        const t = idxByName("Smartwatch");
+        baseNodes.forEach((n) => { if (n.category === "Case" || n.category === "Headphones") edges.push([n.idx, t]); });
+      } else if (sc === "laptop-dock") {
+        const t = idxByName("USB-C hub");
+        baseNodes.forEach((n) => { if (n.category === "Laptop" || n.category === "Cable") edges.push([n.idx, t]); });
       }
+      customLinks.forEach((p) => edges.push(p));
 
-      customLinks.forEach(function (pair) { edges.push(pair); });
+      const res = solvePageRankSparse(baseNodes.length, edges, c, 1e-8);
+      badge.textContent = `${res.edgeCount} links · ${res.rounds} rounds`;
+      countTag.textContent = `${customLinks.length} custom link${customLinks.length === 1 ? "" : "s"}`;
 
-      const solved = solvePageRankSparse(baseNodes.length, edges, c, 1e-8);
-      statusPill.textContent =
-        "Active: " + solved.edgeCount + " links · Converged in " + solved.rounds + " rounds";
-      customBadge.textContent =
-        customLinks.length + (customLinks.length === 1 ? " custom link added" : " custom links added");
-
-      const scoresPct = [];
-      for (let i = 0; i < baseNodes.length; i++) scoresPct[i] = solved.scores[i] * 100;
-
-      if (window.Antigravity3D && window.Antigravity3D.lab) {
-        window.Antigravity3D.lab.updateShopScoresFromSolver(scoresPct, solved.ranks);
-      }
-
-      const rows = baseNodes.map(function (n) {
-        return {
-          idx: n.idx,
+      const rows = baseNodes
+        .map((n) => ({
           product: n.product,
           category: n.category,
           baseRank: n.prRank,
-          newRank: solved.ranks[n.idx],
-          basePct: n.prPct,
-          newPct: scoresPct[n.idx],
-          inLinks: solved.inDeg[n.idx],
-          inLinkRank: n.inLinkRank
-        };
+          newRank: res.ranks[n.idx],
+          newPct: res.scores[n.idx] * 100,
+          inLinks: res.inDeg[n.idx]
+        }))
+        .sort((a, b) => b.newPct - a.newPct);
+
+      const shown = rows.filter((r, i) => i < 10 || r.baseRank - r.newRank >= 4 || r.product === "Smartphone Pro 256GB");
+      let html = `<table class="data-table tabular"><thead><tr>
+        <th class="num">Live Rank</th><th>Product</th><th>Category</th>
+        <th class="num">PageRank %</th><th class="num">In-Links</th>
+        <th class="num">Base Rank</th><th class="num">&Delta; Shift</th></tr></thead><tbody>`;
+
+      shown.forEach((r) => {
+        const d = r.baseRank - r.newRank;
+        const dTxt =
+          d > 0 ? `<span class="text-success" style="font-weight:700;">+${d}</span>` :
+          d < 0 ? `<span class="text-error">${d}</span>` : `<span class="text-muted">0</span>`;
+        html += `<tr class="${d >= 4 ? "selected" : ""}">
+          <td class="num"><strong>#${r.newRank}</strong></td>
+          <td><strong>${r.product}</strong></td>
+          <td>${r.category}</td>
+          <td class="num"><strong>${r.newPct.toFixed(2)}%</strong></td>
+          <td class="num">${r.inLinks}</td>
+          <td class="num">#${r.baseRank}</td>
+          <td class="num">${dTxt}</td></tr>`;
       });
-      rows.sort(function (a, b) { return b.newPct - a.newPct; });
-
-      /* Show Top 12 + any product that jumped >= 4 places! */
-      const shown = rows.filter(function (r, idx) {
-        return idx < 12 || (r.baseRank - r.newRank) >= 4 || r.product === "Smartphone Pro 256GB";
-      });
-
-      let html =
-        '<table class="data-table"><thead><tr>' +
-        '<th class="num">Live Rank</th><th>Product</th><th>Category</th>' +
-        '<th class="num">PageRank %</th><th class="num">In-Links</th>' +
-        '<th class="num">Baseline Rank</th><th class="num">&Delta; Shift</th></tr></thead><tbody>';
-
-      shown.forEach(function (r) {
-        const delta = r.baseRank - r.newRank;
-        const deltaStr =
-          delta > 0
-            ? '<span class="rank-delta-up">▲ +' + delta + "</span>"
-            : delta < 0
-            ? '<span class="rank-delta-down">▼ ' + delta + "</span>"
-            : '<span style="color:#84939d">&mdash;</span>';
-
-        html +=
-          '<tr class="' + (delta >= 4 ? "row-highlight" : "") + '">' +
-          '<td class="num"><strong>#' + r.newRank + "</strong></td>" +
-          "<td><strong>" + r.product + "</strong></td>" +
-          "<td>" + r.category + "</td>" +
-          '<td class="num"><strong>' + r.newPct.toFixed(2) + "%</strong></td>" +
-          '<td class="num">' + r.inLinks + "</td>" +
-          '<td class="num">#' + r.baseRank + "</td>" +
-          '<td class="num">' + deltaStr + "</td></tr>";
-      });
-
-      html += "</tbody></table>";
-      simTableWrap.innerHTML = html;
+      html += `</tbody></table>`;
+      tblWrap.innerHTML = html;
     }
 
-    scenarioSelect.addEventListener("change", runShopSimulation);
-    cSlider.addEventListener("input", runShopSimulation);
-    addBtn.addEventListener("click", function () {
-      const f = parseInt(fromSelect.value, 10);
-      const t = parseInt(toSelect.value, 10);
-      if (f !== t) {
-        customLinks.push([f, t]);
-        runShopSimulation();
-      }
+    scenSel.addEventListener("change", runSim);
+    cSlider.addEventListener("input", runSim);
+    document.getElementById("addCustomLinkBtn").addEventListener("click", () => {
+      const f = Number(fromSel.value), t = Number(toSel.value);
+      if (f !== t) { customLinks.push([f, t]); runSim(); }
     });
-    resetBtn.addEventListener("click", function () {
+    document.getElementById("resetShopSimBtn").addEventListener("click", () => {
       customLinks = [];
-      scenarioSelect.value = "baseline";
+      scenSel.value = "baseline";
       cSlider.value = "0.85";
-      runShopSimulation();
+      runSim();
     });
-
-    runShopSimulation();
+    runSim();
   }
 
   /* ------------------------------------------------------------------------
-     6. Validation Experiments 2, 3, and 4 (Section 06)
+     6. Stage 4: Damping Sweep & Adversarial Gaming Lab
      ------------------------------------------------------------------------ */
-  function initExperimentsSection() {
-    /* --- Experiment 2: Damping Sweep Log-Scale Chart & Table --- */
-    const exp2Svg = document.getElementById("exp2-damping-svg-wrap");
-    const exp2Tbl = document.getElementById("exp2-damping-table-wrap");
-    const tabSoc = document.getElementById("exp2-tab-social");
-    const tabShop = document.getElementById("exp2-tab-shop");
+  function initStage4() {
+    const exp2Svg = document.getElementById("exp2SvgWrap");
+    const exp2Tbl = document.getElementById("exp2TableWrap");
 
-    function renderExp2(activeNet) {
-      tabSoc.classList.toggle("active", activeNet === "social");
-      tabShop.classList.toggle("active", activeNet === "shop");
-
+    function renderExp2(net) {
+      document.querySelectorAll(".exp2-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-exp2") === net);
+      });
       const soc = DATA.experiments.dampingSocial;
       const shp = DATA.experiments.dampingShop;
-      const rows = activeNet === "social" ? soc : shp;
+      const rows = net === "social" ? soc : shp;
 
-      /* Log10 Y-axis from 15 to 2200 */
-      const x0 = 58;
-      const x1 = 505;
-      const yTop = 26;
-      const yBot = 205;
-      const logMin = Math.log10(16);
-      const logMax = Math.log10(2200);
+      const x0 = 52, x1 = 438, yTop = 22, yBot = 190;
+      const lMin = Math.log10(16), lMax = Math.log10(2200);
+      const mx = (c) => x0 + ((c - 0.70) / 0.29) * (x1 - x0);
+      const my = (v) => yBot - ((Math.log10(v) - lMin) / (lMax - lMin)) * (yBot - yTop);
+      const poly = (arr, k) => arr.map((r) => `${mx(r.c).toFixed(1)},${my(r[k]).toFixed(1)}`).join(" ");
 
-      function mapX(c) { return x0 + ((c - 0.70) / 0.29) * (x1 - x0); }
-      function mapY(val) {
-        return yBot - ((Math.log10(val) - logMin) / (logMax - logMin)) * (yBot - yTop);
-      }
-
-      function poly(arr, key) {
-        return arr.map(function (r) { return mapX(r.c).toFixed(1) + "," + mapY(r[key]).toFixed(1); }).join(" ");
-      }
-
-      let svg =
-        '<svg viewBox="0 0 540 245" role="img" aria-label="Log-scale convergence rounds versus damping factor c">' +
-        '<line x1="' + x0 + '" y1="' + yBot + '" x2="' + x1 + '" y2="' + yBot + '" stroke="#84939d" stroke-width="1.2"/>' +
-        '<line x1="' + x0 + '" y1="' + yTop + '" x2="' + x0 + '" y2="' + yBot + '" stroke="#84939d" stroke-width="1.2"/>';
-
-      [20, 50, 100, 300, 1000, 1833].forEach(function (tick) {
-        const y = mapY(tick);
-        svg +=
-          '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + x1 + '" y2="' + y.toFixed(1) + '" stroke="#e5e0d4" stroke-width="1"/>' +
-          '<text x="' + (x0 - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5d6d78">' +
-          tick + "</text>";
+      let svg = `<svg viewBox="0 0 460 220" role="img" aria-label="Log-scale convergence rounds across damping factor c">
+        <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="var(--border)"/>
+        <line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="var(--border)"/>`;
+      [20, 50, 100, 300, 1833].forEach((tk) => {
+        const y = my(tk);
+        svg += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="var(--border-subtle)"/>
+          <text x="${x0 - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" class="mono">${tk}</text>`;
+      });
+      soc.forEach((r) => {
+        svg += `<text x="${mx(r.c).toFixed(1)}" y="${yBot + 16}" text-anchor="middle" fill="var(--text-muted)" class="mono">${r.c.toFixed(2)}</text>`;
       });
 
-      soc.forEach(function (r) {
-        const x = mapX(r.c);
-        svg +=
-          '<text x="' + x.toFixed(1) + '" y="' + (yBot + 18) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#394852">' +
-          r.c.toFixed(2) + "</text>";
-      });
-
-      svg +=
-        '<polyline fill="none" stroke="#5b6b82" stroke-width="2.2" points="' + poly(soc, "worstCase") + '"/>' +
-        '<polyline fill="none" stroke="#0e7c7b" stroke-width="2.6" points="' + poly(soc, "rounds") + '"/>' +
-        '<polyline fill="none" stroke="#e8a33d" stroke-width="2.4" stroke-dasharray="5 3" points="' + poly(shp, "rounds") + '"/>';
-
-      soc.forEach(function (r, idx) {
-        svg +=
-          '<circle cx="' + mapX(r.c).toFixed(1) + '" cy="' + mapY(r.worstCase).toFixed(1) + '" r="3.8" fill="#5b6b82"/>' +
-          '<circle cx="' + mapX(r.c).toFixed(1) + '" cy="' + mapY(r.rounds).toFixed(1) + '" r="4.2" fill="#0e7c7b"/>' +
-          '<circle cx="' + mapX(shp[idx].c).toFixed(1) + '" cy="' + mapY(shp[idx].rounds).toFixed(1) + '" r="3.8" fill="#e8a33d"/>';
-      });
-
-      svg +=
-        '<text x="72" y="42" font-family="JetBrains Mono, monospace" font-size="11" fill="#5b6b82">● Worst-case theory ⌈log(10⁻⁸)/log(c)⌉</text>' +
-        '<text x="72" y="59" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0e7c7b">● Social media (22–36 rounds)</text>' +
-        '<text x="72" y="76" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b37415">● Online shop (21–35 rounds)</text>' +
-        "</svg>";
+      svg += `<polyline fill="none" stroke="var(--chart-3)" stroke-width="2" points="${poly(soc, "worstCase")}"/>
+        <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.4" points="${poly(soc, "rounds")}"/>
+        <polyline fill="none" stroke="var(--chart-4)" stroke-width="2.2" stroke-dasharray="4 3" points="${poly(shp, "rounds")}"/>
+        <text x="64" y="38" fill="var(--chart-3)" class="mono">● Theory worst-case ⌈log(10⁻⁸)/log(c)⌉</text>
+        <text x="64" y="54" fill="var(--chart-1)" font-weight="700" class="mono">● Social media (22–36 rounds)</text>
+        <text x="64" y="70" fill="var(--chart-4)" font-weight="700" class="mono">● Online shop (21–35 rounds)</text></svg>`;
       exp2Svg.innerHTML = svg;
 
-      let tbl =
-        '<table class="data-table"><thead><tr><th class="num">Damping c</th><th class="num">Actual Rounds</th><th class="num">Theory Limit</th><th class="num">Kendall &tau; vs 0.85</th><th class="num">Top-10 Overlap</th></tr></thead><tbody>';
-      rows.forEach(function (r) {
-        tbl +=
-          '<tr class="' + (r.c === 0.85 ? "row-highlight" : "") + '">' +
-          '<td class="num"><strong>' + r.c.toFixed(2) + "</strong></td>" +
-          '<td class="num">' + r.rounds + "</td>" +
-          '<td class="num">' + r.worstCase + "</td>" +
-          '<td class="num">' + r.kendallTau.toFixed(3) + "</td>" +
-          '<td class="num">' + r.top10Overlap + " / 10</td></tr>";
-      });
-      tbl += "</tbody></table>";
-      exp2Tbl.innerHTML = tbl;
+      exp2Tbl.innerHTML =
+        `<table class="data-table tabular"><thead><tr><th class="num">c</th><th class="num">Rounds</th><th class="num">Worst-Case</th><th class="num">Kendall &tau;</th><th class="num">Top-10</th></tr></thead><tbody>` +
+        rows
+          .map(
+            (r) => `<tr class="${r.c === 0.85 ? "selected" : ""}">
+              <td class="num"><strong>${r.c.toFixed(2)}</strong></td>
+              <td class="num">${r.rounds}</td>
+              <td class="num">${r.worstCase}</td>
+              <td class="num">${r.kendallTau.toFixed(3)}</td>
+              <td class="num">${r.top10Overlap} / 10</td></tr>`
+          )
+          .join("") +
+        `</tbody></table>`;
     }
 
-    tabSoc.addEventListener("click", function () { renderExp2("social"); });
-    tabShop.addEventListener("click", function () { renderExp2("shop"); });
+    document.querySelectorAll(".exp2-btn").forEach((b) => {
+      b.addEventListener("click", () => renderExp2(b.getAttribute("data-exp2")));
+    });
     renderExp2("social");
 
-    /* --- Experiment 3a: Link Farm Slider & SVG --- */
-    const farmSlider = document.getElementById("farm-k-slider");
-    const farmReadout = document.getElementById("farm-k-readout");
-    const farmSvg = document.getElementById("exp3-farm-svg-wrap");
+    /* Experiment 3 Sliders & Charts */
+    const farmSlider = document.getElementById("farmSlider");
+    const trapSlider = document.getElementById("trapCSlider");
     const farmCurve = DATA.experiments.linkFarm.curve;
+    const trapCurve = DATA.experiments.spiderTrap.curve;
 
-    function interpFarm(kVal) {
+    function interpFarm(k) {
       for (let i = 0; i < farmCurve.length - 1; i++) {
-        if (kVal >= farmCurve[i].fakeFollowers && kVal <= farmCurve[i + 1].fakeFollowers) {
-          const f =
-            (kVal - farmCurve[i].fakeFollowers) /
-            (farmCurve[i + 1].fakeFollowers - farmCurve[i].fakeFollowers);
-          return Math.round(
-            farmCurve[i].rankPosition + f * (farmCurve[i + 1].rankPosition - farmCurve[i].rankPosition)
-          );
+        if (k >= farmCurve[i].fakeFollowers && k <= farmCurve[i + 1].fakeFollowers) {
+          const f = (k - farmCurve[i].fakeFollowers) / (farmCurve[i + 1].fakeFollowers - farmCurve[i].fakeFollowers);
+          return Math.round(farmCurve[i].rankPosition + f * (farmCurve[i + 1].rankPosition - farmCurve[i].rankPosition));
         }
       }
       return 9;
     }
 
-    function renderFarm() {
-      const kVal = parseInt(farmSlider.value, 10);
-      const rk = interpFarm(kVal);
-      farmReadout.textContent = "k = " + kVal + " → Rank #" + rk;
-
-      const tablePts = farmCurve.filter(function (r) { return r.inNotebookTable; });
-      let svg =
-        '<svg viewBox="0 0 520 185" role="img" aria-label="Rank position of account a1100 after buying fake followers">' +
-        '<line x1="56" y1="150" x2="495" y2="150" stroke="#84939d" stroke-width="1.2"/>' +
-        '<line x1="56" y1="145" x2="495" y2="145" stroke="#0e7c7b" stroke-width="1.2" stroke-dasharray="4 3"/>' +
-        '<text x="150" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#095857">Top 8 Barrier (Unbroken even at 500 bots!)</text>';
-
-      tablePts.forEach(function (pt, idx) {
-        const bx = 72 + idx * 70;
-        const barH = Math.max(6, (pt.rankPosition / 1001) * 106);
-        const by = 150 - barH;
-        const active = Math.abs(pt.fakeFollowers - kVal) <= 25;
-        svg +=
-          '<rect x="' + bx + '" y="' + by.toFixed(1) + '" width="42" height="' + barH.toFixed(1) +
-          '" rx="3" fill="' + (active ? "#9e3d28" : "#c8553d") + '"/>' +
-          '<text x="' + (bx + 21) + '" y="' + (by - 6).toFixed(1) +
-          '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#121b21">#' +
-          pt.rankPosition + "</text>" +
-          '<text x="' + (bx + 21) + '" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#394852">' +
-          pt.fakeFollowers + " bots</text>";
-      });
-      svg += "</svg>";
-      farmSvg.innerHTML = svg;
-    }
-
-    farmSlider.addEventListener("input", renderFarm);
-    renderFarm();
-
-    /* --- Experiment 3b: Spider Trap Slider & SVG --- */
-    const trapSlider = document.getElementById("trap-c-slider");
-    const trapReadout = document.getElementById("trap-c-readout");
-    const trapSvg = document.getElementById("exp3-trap-svg-wrap");
-    const trapCurve = DATA.experiments.spiderTrap.curve;
-
-    function interpTrap(cVal) {
+    function interpTrap(c) {
       for (let i = 0; i < trapCurve.length - 1; i++) {
-        if (cVal >= trapCurve[i].c && cVal <= trapCurve[i + 1].c) {
-          const f = (cVal - trapCurve[i].c) / (trapCurve[i + 1].c - trapCurve[i].c);
+        if (c >= trapCurve[i].c && c <= trapCurve[i + 1].c) {
+          const f = (c - trapCurve[i].c) / (trapCurve[i + 1].c - trapCurve[i].c);
           return trapCurve[i].podSharePct + f * (trapCurve[i + 1].podSharePct - trapCurve[i].podSharePct);
         }
       }
       return 11.7;
     }
 
-    function renderTrap() {
-      const cVal = parseFloat(trapSlider.value);
-      const share = interpTrap(cVal);
-      trapReadout.textContent = "c = " + cVal.toFixed(2) + " → " + share.toFixed(1) + "% Pod Share";
+    function updateGamingLab() {
+      const k = Number(farmSlider.value);
+      const c = parseFloat(trapSlider.value);
+      const botRank = interpFarm(k);
+      const podPct = interpTrap(c);
 
-      /* Keep 3D lab slider synced */
-      const labSlider = document.getElementById("lab-damping-slider");
-      if (labSlider && Math.abs(parseFloat(labSlider.value) - cVal) > 0.001) {
-        labSlider.value = String(cVal);
-        if (window.Antigravity3D && window.Antigravity3D.lab) {
-          window.Antigravity3D.lab.setTrapDamping(cVal);
-        }
+      document.getElementById("farmReadout").textContent = `k = ${k} → #${botRank}`;
+      document.getElementById("trapReadout").textContent = `c = ${c.toFixed(2)} → ${podPct.toFixed(1)}%`;
+
+      document.getElementById("kpiBotRank").textContent = `#${botRank}`;
+      document.getElementById("kpiPodShare").textContent = `${podPct.toFixed(1)}%`;
+      document.getElementById("kpiMainShare").textContent = `${(100 - podPct).toFixed(1)}%`;
+      document.getElementById("kpiJumpTax").textContent = `${Math.round((1 - c) * 100)}%`;
+
+      const statusBox = document.getElementById("defenseStatusBox");
+      if (c <= 0.88) {
+        statusBox.innerHTML = `<span class="text-success">&#10003; Defense Active:</span> <span class="text-muted">Random jump (${Math.round((1 - c) * 100)}%) vents the engagement pod down to ${podPct.toFixed(1)}%.</span>`;
+      } else {
+        statusBox.innerHTML = `<span class="text-error">&#9888; High Hoarding Risk:</span> <span class="text-muted">At c = ${c.toFixed(2)}, the 5-node pod traps ${podPct.toFixed(1)}% of all rank.</span>`;
       }
 
-      const keyBars = trapCurve.filter(function (r) { return r.inNotebookTable; });
-      let svg =
-        '<svg viewBox="0 0 520 175" role="img" aria-label="Share of total PageRank captured by 5-account engagement pod across damping factor c">' +
-        '<line x1="56" y1="142" x2="495" y2="142" stroke="#84939d" stroke-width="1.2"/>';
+      /* 3a Bar SVG */
+      const fPts = farmCurve.filter((r) => r.inNotebookTable);
+      document.getElementById("farmSvgWrap").innerHTML =
+        `<svg viewBox="0 0 320 155" role="img" aria-label="Buying fake followers rank position">
+          <text x="8" y="16" fill="var(--text)" font-weight="600">3a. Rank of a1100 (Lower = Better)</text>
+          <line x1="16" y1="130" x2="308" y2="130" stroke="var(--border)"/>` +
+        fPts
+          .map((pt, i) => {
+            const x = 24 + i * 47;
+            const bh = Math.max(5, (pt.rankPosition / 1001) * 86);
+            const y = 130 - bh;
+            return `<rect x="${x}" y="${y.toFixed(1)}" width="30" height="${bh.toFixed(1)}" rx="2.5" fill="var(--chart-2)"/>
+              <text x="${x + 15}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-weight="700" class="mono">#${pt.rankPosition}</text>
+              <text x="${x + 15}" y="146" text-anchor="middle" fill="var(--text-muted)" class="mono">${pt.fakeFollowers}</text>`;
+          })
+          .join("") +
+        `</svg>`;
 
-      keyBars.forEach(function (pt, idx) {
-        const bx = 82 + idx * 102;
-        const barH = Math.max(6, (pt.podSharePct / 80) * 108);
-        const by = 142 - barH;
-        const isDefault = pt.c === 0.85;
-        svg +=
-          '<rect x="' + bx + '" y="' + by.toFixed(1) + '" width="56" height="' + barH.toFixed(1) +
-          '" rx="3" fill="' + (isDefault ? "#0e7c7b" : "#c8553d") + '"/>' +
-          '<text x="' + (bx + 28) + '" y="' + (by - 6).toFixed(1) +
-          '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#121b21">' +
-          pt.podSharePct.toFixed(1) + "%</text>" +
-          '<text x="' + (bx + 28) + '" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#394852">c = ' +
-          pt.c.toFixed(2) + "</text>";
-      });
-      svg += "</svg>";
-      trapSvg.innerHTML = svg;
+      /* 3b Bar SVG */
+      const tPts = trapCurve.filter((r) => r.inNotebookTable);
+      document.getElementById("trapSvgWrap").innerHTML =
+        `<svg viewBox="0 0 320 155" role="img" aria-label="Engagement pod share across damping factor c">
+          <text x="8" y="16" fill="var(--text)" font-weight="600">3b. Share Held by 5-Node Pod (%)</text>
+          <line x1="16" y1="130" x2="308" y2="130" stroke="var(--border)"/>` +
+        tPts
+          .map((pt, i) => {
+            const x = 30 + i * 68;
+            const bh = Math.max(5, (pt.podSharePct / 80) * 88);
+            const y = 130 - bh;
+            return `<rect x="${x}" y="${y.toFixed(1)}" width="42" height="${bh.toFixed(1)}" rx="2.5" fill="${pt.c === 0.85 ? "var(--chart-1)" : "var(--chart-2)"}"/>
+              <text x="${x + 21}" y="${(y - 4).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-weight="700" class="mono">${pt.podSharePct.toFixed(1)}%</text>
+              <text x="${x + 21}" y="146" text-anchor="middle" fill="var(--text-muted)" class="mono">${pt.c.toFixed(2)}</text>`;
+          })
+          .join("") +
+        `</svg>`;
+
+      if (window.PR3D) window.PR3D.setTrapState(c, podPct);
     }
 
-    trapSlider.addEventListener("input", renderTrap);
-    renderTrap();
-
-    /* --- Experiment 4: Speed & Complexity Chart + Extrapolator --- */
-    const speedSvg = document.getElementById("exp4-speed-svg-wrap");
-    const speedTbl = document.getElementById("exp4-speed-table-wrap");
-    const scaleSelect = document.getElementById("scale-n-select");
-    const scaleText = document.getElementById("scale-extrapolation-text");
-    const speedRows = DATA.experiments.speedBenchmark;
-
-    if (speedSvg) {
-      const x0 = 64;
-      const x1 = 535;
-      const yTop = 28;
-      const yBot = 215;
-
-      function sx(n) { return x0 + ((n - 250) / 3750) * (x1 - x0); }
-      function sy(ms) { return yBot - (ms / 840) * (yBot - yTop); }
-
-      const densePts = speedRows.map(function (r) { return sx(r.accounts).toFixed(1) + "," + sy(r.directSolveMs).toFixed(1); }).join(" ");
-      const sparsePts = speedRows.map(function (r) { return sx(r.accounts).toFixed(1) + "," + sy(r.powerIterMs).toFixed(1); }).join(" ");
-
-      let svg =
-        '<svg viewBox="0 0 580 255" role="img" aria-label="Runtime comparison in milliseconds between dense direct linear solve and sparse power iteration">' +
-        '<line x1="' + x0 + '" y1="' + yBot + '" x2="' + x1 + '" y2="' + yBot + '" stroke="#84939d" stroke-width="1.2"/>' +
-        '<line x1="' + x0 + '" y1="' + yTop + '" x2="' + x0 + '" y2="' + yBot + '" stroke="#84939d" stroke-width="1.2"/>';
-
-      [0, 200, 400, 600, 800].forEach(function (ms) {
-        const y = sy(ms);
-        svg +=
-          '<line x1="' + x0 + '" y1="' + y.toFixed(1) + '" x2="' + x1 + '" y2="' + y.toFixed(1) + '" stroke="#e5e0d4" stroke-width="1"/>' +
-          '<text x="' + (x0 - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5d6d78">' +
-          ms + " ms</text>";
-      });
-
-      speedRows.forEach(function (r) {
-        const x = sx(r.accounts);
-        svg +=
-          '<text x="' + x.toFixed(1) + '" y="' + (yBot + 19) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#394852">' +
-          r.accounts.toLocaleString() + "</text>";
-      });
-
-      svg +=
-        '<polyline fill="none" stroke="#5b6b82" stroke-width="2.6" points="' + densePts + '"/>' +
-        '<polyline fill="none" stroke="#0e7c7b" stroke-width="3.0" points="' + sparsePts + '"/>';
-
-      speedRows.forEach(function (r) {
-        svg +=
-          '<circle cx="' + sx(r.accounts).toFixed(1) + '" cy="' + sy(r.directSolveMs).toFixed(1) + '" r="4.5" fill="#5b6b82"/>' +
-          '<circle cx="' + sx(r.accounts).toFixed(1) + '" cy="' + sy(r.powerIterMs).toFixed(1) + '" r="4.5" fill="#0e7c7b"/>';
-      });
-
-      svg +=
-        '<text x="82" y="48" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5b6b82">● Solve all at once O(N³) — 797.8 ms at N=4,000</text>' +
-        '<text x="82" y="68" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#0e7c7b">● Sparse power iteration O(k·|E|) — 0.93 ms (858× faster!)</text>' +
-        "</svg>";
-      speedSvg.innerHTML = svg;
-    }
-
-    if (speedTbl) {
-      let html =
-        '<table class="data-table"><thead><tr><th class="num">Accounts N</th><th class="num">Links |E|</th><th class="num">Sparse Iter</th><th class="num">Dense Solve</th><th class="num">Speed-Up</th></tr></thead><tbody>';
-      speedRows.forEach(function (r, idx) {
-        html +=
-          '<tr class="' + (idx === speedRows.length - 1 ? "row-highlight" : "") + '">' +
-          '<td class="num">' + r.accounts.toLocaleString() + "</td>" +
-          '<td class="num">' + r.follows.toLocaleString() + "</td>" +
-          '<td class="num"><strong>' + r.powerIterMs.toFixed(2) + " ms</strong></td>" +
-          '<td class="num">' + r.directSolveMs.toFixed(1) + " ms</td>" +
-          '<td class="num"><strong>' + r.speedUp + "&times;</strong></td></tr>";
-      });
-      html += "</tbody></table>";
-      speedTbl.innerHTML = html;
-    }
-
-    if (scaleSelect && scaleText) {
-      function updateExtrapolation() {
-        const N = parseInt(scaleSelect.value, 10);
-        const edges = Math.round(N * 3.3);
-        const denseBytes = N * N * 8;
-        const sparseBytes = edges * 12 + N * 8;
-
-        function fmtMem(b) {
-          if (b >= 1e12) return (b / 1e12).toFixed(1) + " TB";
-          if (b >= 1e9) return (b / 1e9).toFixed(1) + " GB";
-          if (b >= 1e6) return (b / 1e6).toFixed(1) + " MB";
-          return Math.round(b / 1e3) + " KB";
-        }
-
-        const ratio = Math.round(denseBytes / sparseBytes).toLocaleString();
-        scaleText.innerHTML =
-          "At <strong>" + N.toLocaleString() + " nodes</strong> (~" + edges.toLocaleString() +
-          " links): Dense <em>N&times;N</em> matrix RAM requires <strong>" + fmtMem(denseBytes) +
-          "</strong>; Sparse CSC RAM requires <strong>" + fmtMem(sparseBytes) +
-          "</strong> (" + ratio + "&times; less memory).";
-      }
-      scaleSelect.addEventListener("change", updateExtrapolation);
-      updateExtrapolation();
-    }
+    farmSlider.addEventListener("input", updateGamingLab);
+    trapSlider.addEventListener("input", updateGamingLab);
+    document.getElementById("snapDefaultCBtn").addEventListener("click", () => {
+      trapSlider.value = "0.85"; updateGamingLab();
+    });
+    document.getElementById("snapHighCBtn").addEventListener("click", () => {
+      trapSlider.value = "0.99"; updateGamingLab();
+    });
+    updateGamingLab();
   }
 
-  window.addEventListener("DOMContentLoaded", function () {
-    initNavigation();
-    initToyPipelineSandbox();
-    renderSpectralDisk();
-    initInfluencerVisuals();
-    initOnlineShopSection();
-    initExperimentsSection();
+  /* ------------------------------------------------------------------------
+     7. Stage 5: Speed Benchmark & Memory Calculator
+     ------------------------------------------------------------------------ */
+  function initStage5() {
+    const rows = DATA.experiments.speedBenchmark;
+    const svgWrap = document.getElementById("speedSvgWrap");
+    if (svgWrap) {
+      const x0 = 56, x1 = 520, yTop = 24, yBot = 205;
+      const sx = (n) => x0 + ((n - 250) / 3750) * (x1 - x0);
+      const sy = (ms) => yBot - (ms / 840) * (yBot - yTop);
+      const pDense = rows.map((r) => `${sx(r.accounts).toFixed(1)},${sy(r.directSolveMs).toFixed(1)}`).join(" ");
+      const pSparse = rows.map((r) => `${sx(r.accounts).toFixed(1)},${sy(r.powerIterMs).toFixed(1)}`).join(" ");
+
+      let svg = `<svg viewBox="0 0 550 236" role="img" aria-label="Milliseconds to rank across network sizes">
+        <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="var(--border)"/>
+        <line x1="${x0}" y1="${yTop}" x2="${x0}" y2="${yBot}" stroke="var(--border)"/>`;
+      [0, 200, 400, 600, 800].forEach((ms) => {
+        const y = sy(ms);
+        svg += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x1}" y2="${y.toFixed(1)}" stroke="var(--border-subtle)"/>
+          <text x="${x0 - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" class="mono">${ms}</text>`;
+      });
+      rows.forEach((r) => {
+        svg += `<text x="${sx(r.accounts).toFixed(1)}" y="${yBot + 18}" text-anchor="middle" fill="var(--text-muted)" class="mono">${r.accounts}</text>`;
+      });
+      svg += `<polyline fill="none" stroke="var(--chart-3)" stroke-width="2.4" points="${pDense}"/>
+        <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.8" points="${pSparse}"/>`;
+      rows.forEach((r) => {
+        svg += `<circle cx="${sx(r.accounts).toFixed(1)}" cy="${sy(r.directSolveMs).toFixed(1)}" r="4" fill="var(--chart-3)"/>
+          <circle cx="${sx(r.accounts).toFixed(1)}" cy="${sy(r.powerIterMs).toFixed(1)}" r="4" fill="var(--chart-1)"/>`;
+      });
+      svg += `<text x="72" y="42" fill="var(--chart-3)" font-weight="700" class="mono">● Solve all at once O(N³) — 797.8 ms</text>
+        <text x="72" y="60" fill="var(--chart-1)" font-weight="700" class="mono">● Round by round O(k·|E|) — 0.93 ms (858×)</text></svg>`;
+      svgWrap.innerHTML = svg;
+    }
+
+    document.getElementById("speedTableWrap").innerHTML =
+      `<table class="data-table tabular"><thead><tr><th class="num">Nodes N</th><th class="num">Links |E|</th><th class="num">Sparse (ms)</th><th class="num">Dense (ms)</th><th class="num">Speed-Up</th></tr></thead><tbody>` +
+      rows
+        .map(
+          (r, idx) => `<tr class="${idx === rows.length - 1 ? "selected" : ""}">
+            <td class="num">${r.accounts.toLocaleString()}</td>
+            <td class="num">${r.follows.toLocaleString()}</td>
+            <td class="num"><strong>${r.powerIterMs.toFixed(2)}</strong></td>
+            <td class="num">${r.directSolveMs.toFixed(1)}</td>
+            <td class="num"><strong>${r.speedUp}&times;</strong></td></tr>`
+        )
+        .join("") +
+      `</tbody></table>`;
+
+    const sel = document.getElementById("scaleNSelect");
+    const out = document.getElementById("scaleMemOutput");
+    function updateMem() {
+      const N = Number(sel.value);
+      const E = Math.round(N * 3.3);
+      const denseB = N * N * 8;
+      const sparseB = E * 12 + N * 8;
+      const fmt = (b) =>
+        b >= 1e12 ? (b / 1e12).toFixed(1) + " TB" :
+        b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" :
+        b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.round(b / 1e3) + " KB";
+      out.innerHTML = `Dense <em>N&times;N</em> matrix requires <strong style="color:var(--text);">${fmt(denseB)}</strong> RAM; Sparse CSC requires <strong style="color:var(--primary);">${fmt(sparseB)}</strong> (${Math.round(denseB / sparseB).toLocaleString()}&times; smaller).`;
+    }
+    sel.addEventListener("change", updateMem);
+    updateMem();
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Stage 6: 6-Question Self-Check Quiz
+     ------------------------------------------------------------------------ */
+  function initQuiz() {
+    const wrap = document.getElementById("quizContainer");
+    const badge = document.getElementById("quizScoreBadge");
+    const answers = new Array(QUIZ_ITEMS.length).fill(null);
+
+    function renderQuiz() {
+      let correctCount = 0;
+      answers.forEach((a, idx) => { if (a === QUIZ_ITEMS[idx].ans) correctCount++; });
+      badge.textContent = `Score: ${correctCount} / ${QUIZ_ITEMS.length}`;
+
+      wrap.innerHTML = QUIZ_ITEMS.map((item, qIdx) => {
+        const chosen = answers[qIdx];
+        const answered = chosen !== null;
+        return `<div class="card-subtle stack-sm">
+          <div style="font-weight:650;font-size:13.5px;">${item.q}</div>
+          <div class="stack-sm">
+            ${item.opts
+              .map((opt, oIdx) => {
+                let cls = "quiz-opt";
+                if (answered) {
+                  if (oIdx === item.ans) cls += " is-correct";
+                  else if (oIdx === chosen) cls += " is-wrong";
+                  else cls += " is-dim";
+                }
+                return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>`;
+              })
+              .join("")}
+          </div>
+          ${answered ? `<div style="font-size:12.5px;" class="text-muted"><strong style="color:var(--text);">${chosen === item.ans ? "Correct:" : "Explanation:"}</strong> ${item.explain}</div>` : ""}
+        </div>`;
+      }).join("");
+
+      wrap.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = Number(btn.getAttribute("data-q"));
+          const o = Number(btn.getAttribute("data-o"));
+          if (answers[q] === null) {
+            answers[q] = o;
+            renderQuiz();
+          }
+        });
+      });
+    }
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      answers.fill(null);
+      renderQuiz();
+    });
+    renderQuiz();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    initShell();
+    initHeroOverview();
+    initStage1();
+    initStage2();
+    initStage3();
+    initStage4();
+    initStage5();
+    initQuiz();
+    if (window.PR3D) window.PR3D.initAll();
   });
 })();

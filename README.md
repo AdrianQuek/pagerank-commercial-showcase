@@ -1,16 +1,15 @@
-# PageRank Commercial Case Showcase — Antigravity Graph ML Monograph
+# PageRank & Spectral Graph Analysis — Interactive Commercial Case Showcase
 
-Interactive instructional website showcasing the mathematical, spectral, and commercial machine learning analysis from **`PageRank_Application_on_Commercial_Case_Report_ver1.ipynb`** (*MSc DAI-E Math Group Project, Option 2: PageRank, Markov Chains & Spectral Graph Analysis*).
+Interactive instructional showcase translating **`PageRank_Application_on_Commercial_Case_Report_ver1.ipynb`** (*MSc DAI-E Math Group Project, Option 2: PageRank, Markov Chains & Spectral Graph Analysis*) into an Overview plus six guided visual stages.
 
-Built and verified with **Antigravity** using **ASD-STE100 (Simplified Technical English)** where procedural and instructional clarity is required.
+Written in **ASD-STE100 Simplified Technical English** and built with **Antigravity** (self-contained HTML, Vanilla CSS with Light & Dark themes, zero external runtime dependencies).
 
-## Highlights
+## Architecture
 
-- **Hero Landing Page & 3D Influencer Authority Terrain (`Three.js` WebGL)**: Separates follower count (horizontal disc radius) from recursive PageRank authority (vertical monolith elevation), illustrating why the **Coffee specialist (`a608`)** with only **12 followers (#84 by volume)** captures **6.11%** of attention to rank **#2 overall**.
-- **Interactive 4-Step PageRank Pipeline & Live Matrix Sandbox**: Toggle directed edges (including dead-end repair `1/N`), inspect the column-stochastic vote matrix $S$, adjust damping factor $c$, and view the 40-eigenvalue Perron–Frobenius complex spectrum.
-- **Worked Equilibrium Derivations & Sankey Flow Infographics**: Exact mathematical accounting for `a608` (`6.109%`), `a1` (`3.537%`), and `Power bank 20,000mAh` (`4.670%`).
-- **Browser-Native Sparse Power-Iteration Merchandising Simulator**: Test cross-sell interventions across all **40 products and 187 click-through links** in real time.
-- **Dual-Mode 3D Laboratory**:
-  - **Mode 1**: 3-tier e-commerce clickstream funnel (`Smartphones/Laptops/Tablets` $\to$ `Cases/Headphones` $\to$ `Chargers/Cables/Power Banks`).
-  - **Mode 2**: Adversarial 5-account Engagement Pod (Spider Trap) demonstrating rank hoarding (`73.9%` at $c=0.99$) vs. random-jump escape (`11.7%` at $c=0.85$).
-- **Empirical Validation Suite (Experiments 1–4)**: Independent verification against `networkx.pagerank` ($2.4 \times 10^{-10}$ max error), damping sensitivity ($c \in [0.70, 0.99]$), link-farm Sybil resistance, and $858\times$ speed-up over dense $O(N^3)$ linear solvers.
+- **Overview (Hero Landing Page)**: Split Hero with interactive **3D Authority Space** (`log(Followers)` × `Hub Support` × `PageRank R(u)`) and minimalist geometric **Editorial Figure** toggle, 3-pillar mathematical rule schematics, 6-stage interactive roadmap, and headline comparison bars.
+- **Stage 1 — Networks & Pipeline**: Interactive 4-step pipeline schematic, structural profiles for both simulated networks (`2,000` social accounts and `40` shop products), clickable 5-node vote-matrix sandbox (with dead-end repair `1/N`), and 40-eigenvalue Perron–Frobenius spectral disk.
+- **Stage 2 — Case 1: Influencers**: Follower-rank vs. PageRank slopegraph (`#84 → #2` for `a608` Coffee specialist), round-by-round power-iteration scrubber (`k = 0..28`), clickable Top-10 leaderboard with morphing 3D incoming vote stems, and exact worked breakdowns (`6.109%` vs `3.537%`).
+- **Stage 3 — Case 2: Online Shop**: Three-tier clickstream funnel schematic (`Entry Devices` → `Attach Accessories` → `Destination Sinks`), worked derivation for `Power bank 20,000mAh` (`4.670%`), and a live browser-native sparse solver across all 40 products and 187 click links.
+- **Stage 4 — Damping & Gaming Lab**: Verification against `networkx.pagerank` (`2.4e-10` and `7.8e-10` max error), log-scale damping sweep (`c = 0.70..0.99`), and live adversarial sliders for fake-follower link farms (`a1100`) and 5-node spider traps paired with a theme-matched 3D escape-plane view.
+- **Stage 5 — Speed & Complexity**: `O(k · |E|)` sparse power iteration (`0.93 ms`) vs. `O(N³)` dense linear solve (`797.8 ms` — `858×` speed-up at `N = 4,000`) plus web-scale RAM calculator.
+- **Stage 6 — Data Files & Quiz**: 3D CSS flip cards for exported CSV contracts, ASD-STE100 controlled-English rewrite examples, slide-over Graph ML Glossary drawer, and a 6-question self-check quiz.
